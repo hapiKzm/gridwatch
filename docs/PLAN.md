@@ -87,7 +87,7 @@ Reference: [self-test.md](self-test.md)
 - [x] 2. RabbitMQ: a second event
 - [x] 3. RabbitMQ: a second consumer
 - [x] 4. Kafka: groups and instances
-- [ ] 5. Kafka: lag
+- [x] 5. Kafka: lag
 - [ ] 6. Testing: the failure paths
 - [ ] 7. Grafana: see failures
 - [ ] 8. The whole system

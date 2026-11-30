@@ -11,3 +11,4 @@
 /dataSources.local.xml
 logs/
 .env
+k8s/secrets.yaml
