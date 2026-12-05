@@ -18,7 +18,7 @@ kind: Deployment
 metadata:
   name: rabbitmq
 spec:
-  replicas: 1
+  replicas: {{.Values.rabbitmq.replicas}}
   selector:
     matchLabels:
       app: rabbitmq
@@ -29,7 +29,7 @@ spec:
     spec:
       containers:
         - name: rabbitmq
-          image: rabbitmq:4-management-alpine
+          image: "rabbitmq:{{ .Values.rabbitmq.imageTag }}@{{ .Values.rabbitmq.imageDigest }}"
           ports:
             - containerPort: 5672
             - containerPort: 15672

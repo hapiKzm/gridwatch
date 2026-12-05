@@ -156,6 +156,7 @@ gridwatch/
 
 ## Documentation
 
+- [Helm chart, credentials, and database backup precautions](helm/README.md)
 - [Architecture (C4)](docs/ARCHITECTURE.md)
 - [Docker basics](docs/docker-basics.md)
 - [Kafka basics](docs/kafka-basics.md)

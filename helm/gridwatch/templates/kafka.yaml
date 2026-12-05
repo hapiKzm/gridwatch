@@ -14,7 +14,7 @@ kind: Deployment
 metadata:
   name: kafka
 spec:
-  replicas: 1
+  replicas: {{ .Values.kafka.replicas }}
   selector:
     matchLabels:
       app: kafka
@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
         - name: kafka
-          image: apache/kafka:4.0.1
+          image: "apache/kafka:{{ .Values.kafka.imageTag }}"
           ports:
             - containerPort: 9092
             - containerPort: 9093

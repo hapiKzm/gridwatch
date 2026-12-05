@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: ingest
 spec:
-  replicas: 1
+  replicas: {{.Values.ingest.replicas}}
   selector:
     matchLabels:
       app: ingest
@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ingest
-          image: gridwatch-ingest:v2
+          image: "gridwatch-ingest:{{.Values.ingest.imageTag}}"
           imagePullPolicy: Never
           env:
           - name: SPRING_KAFKA_BOOTSTRAP_SERVERS

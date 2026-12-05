@@ -14,7 +14,9 @@ kind: Deployment
 metadata:
   name: postgres
 spec:
-  replicas: 1
+  replicas: {{.Values.postgres.replicas}}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: postgres
@@ -25,10 +27,12 @@ spec:
     spec:
       containers:
         - name: postgres
-          image: postgres:17-alpine
+          image: "postgres:{{ .Values.postgres.imageTag }}@{{ .Values.postgres.imageDigest }}"
           ports:
             - containerPort: 5432
           env:
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
             - name: POSTGRES_DB
               value: gridwatch
             - name: POSTGRES_USER
@@ -39,10 +43,15 @@ spec:
                   name: gridwatch-secrets
                   key: POSTGRES_PASSWORD
           volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql/data
             - name: postgres-init
               mountPath: /docker-entrypoint-initdb.d
               readOnly: true
       volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            claimName: postgres-data
         - name: postgres-init
           configMap:
             name: postgres
