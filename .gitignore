@@ -14,3 +14,6 @@ logs/
 k8s/secrets.yaml
 /helm/secrets.local.yaml
 /backups/
+.terraform/
+*.tfstate
+*.tfstate.*
