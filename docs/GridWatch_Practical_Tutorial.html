@@ -1,0 +1,1296 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GridWatch — From Events to AWS</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#f2f5fa;color:#26354b;font:16px/1.72 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#1b58a6}aside{position:fixed;inset:0 auto 0 0;width:278px;padding:24px 18px;background:#10263e;color:white;overflow:auto}aside h2{color:#fff;font-size:23px;margin:0}aside p{font-size:12px;color:#b8c9dd}aside a{display:block;color:#dbe7f6;text-decoration:none;padding:7px 8px;font-size:12px;border-radius:6px;line-height:1.4}aside a:hover,aside a.active{background:#23415f;color:#fff}aside b{display:inline-block;width:25px;color:#77d4c6}main{max-width:1220px;margin-left:278px;padding:36px 45px 90px}.hero{background:#10263e;color:white;padding:48px;border-radius:20px;margin-bottom:28px}.hero h1{font-size:43px;line-height:1.15;letter-spacing:-1.5px;margin:10px 0 20px}.hero p{color:#d5e0ed;max-width:650px}.eyebrow{font-size:12px;letter-spacing:2px;color:#80dece}.tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{font-size:11px;padding:4px 10px;background:#25425e;border-radius:20px}.tools{display:flex;gap:8px;margin:20px 0}input{width:100%;padding:11px;border:1px solid #c8d4e4;border-radius:8px;font:inherit}button{background:#1b58a6;color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;white-space:nowrap}section{background:white;border:1px solid #dfe6ef;border-radius:15px;margin:25px 0;padding:30px 35px;box-shadow:0 3px 12px #203b5a06}h2{font-size:27px;color:#15304d;line-height:1.25;margin-top:0;letter-spacing:-.4px}h3{font-size:19px;color:#15304d;margin-top:30px}p,li{max-width:85ch}li{margin:8px 0}strong{color:#15304d}table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;display:block;overflow:auto}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #dde5ee}th{background:#edf3fa;color:#15304d}td:first-child{font-weight:550}pre{background:#10263e;color:#edf6ff;border-radius:10px;padding:18px 20px;overflow:auto;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,ui-monospace,monospace;font-size:.88em}p code,li code,td code{background:#eef3f8;color:#164b75;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre code{font-size:inherit}figure{background:#fbfdff;border:1px solid #dfe8f3;border-radius:12px;padding:12px;margin:26px 0}figure svg{width:100%;height:auto;font-family:system-ui,sans-serif}figcaption{font-size:12px;color:#5a6c81;padding:8px 12px}details{background:#edf6f4;border-left:4px solid #239982;padding:13px 17px;border-radius:7px;margin:18px 0}summary{cursor:pointer;font-weight:650;color:#17594e}details p{font-size:14px}.footer{font-size:12px;color:#66798f;text-align:center}.hidden{display:none}.meter{height:3px;background:#48c5ab;position:fixed;top:0;left:278px;width:0;z-index:5}
+@media(max-width:1000px){aside{width:220px}main{margin-left:220px;padding:24px}.meter{left:220px}.hero{padding:30px}.hero h1{font-size:35px}section{padding:25px}}
+@media(max-width:720px){aside{position:relative;width:auto;max-height:230px}aside nav{columns:2}main{margin-left:0;padding:14px}.meter{left:0}section{padding:20px}.hero h1{font-size:31px}table{font-size:11px}pre{font-size:11px}}
+@media print{@page{size:A4;margin:16mm 13mm}body{background:white;font-size:10px;line-height:1.5}aside,.tools,.meter{display:none}main{margin:0;padding:0;max-width:none}.hero{padding:30px;background:#10263e!important;print-color-adjust:exact;break-after:page}.hero h1{font-size:36px}section{border:0;box-shadow:none;padding:0;margin:0;break-before:page;border-radius:0}h2{font-size:23px}h3{font-size:15px;break-after:avoid}table{font-size:9px;display:table}th,td{padding:7px}tr,pre,figure,details{break-inside:avoid}pre{font-size:8px;print-color-adjust:exact}figure{max-width:580px;margin:15px auto}figure svg{max-height:290px}a{color:#164b75;text-decoration:none}details{print-color-adjust:exact}summary{font-size:10px}.hidden{display:block}}
+</style></head><body><aside><h2>GridWatch</h2><p>A practical learning handbook<br>20 chapters · 9 visual diagrams</p><nav><a href="#chapter-01"><b>01</b> Start with the problem</a><a href="#chapter-02"><b>02</b> The whole application flow</a><a href="#chapter-03"><b>03</b> Kafka: a retained stream of events</a><a href="#chapter-04"><b>04</b> RabbitMQ: route messages and track delivery</a><a href="#chapter-05"><b>05</b> PostgreSQL, Flyway and safe data</a><a href="#chapter-06"><b>06</b> Docker and Compose: run the application together</a><a href="#chapter-07"><b>07</b> Kubernetes: keep desired state running</a><a href="#chapter-08"><b>08</b> Helm: package Kubernetes resources</a><a href="#chapter-09"><b>09</b> The PostgreSQL migration we performed</a><a href="#chapter-10"><b>10</b> Terraform: desired cloud resources in files</a><a href="#chapter-11"><b>11</b> ECR: private image storage</a><a href="#chapter-12"><b>12</b> AWS networking: VPC, subnet and firewall</a><a href="#chapter-13"><b>13</b> IAM Role, instance profile and IMDSv2</a><a href="#chapter-14"><b>14</b> EC2, AMI and the startup script</a><a href="#chapter-15"><b>15</b> SSH, SCP and tunnels: laptop versus server</a><a href="#chapter-16"><b>16</b> Full EC2 runbook: the correct order</a><a href="#chapter-17"><b>17</b> Secrets, Git, pull requests and CI</a><a href="#chapter-18"><b>18</b> Tests, metrics and troubleshooting</a><a href="#chapter-19"><b>19</b> Interview answers and practice checkpoints</a><a href="#chapter-20"><b>20</b> What is complete, what comes next, and sources</a></nav></aside><div class="meter"></div><main><header class="hero"><div class="eyebrow">YOUR PRACTICE, EXPLAINED</div><h1>From a sensor reading<br>to a system in AWS.</h1><p>A plain-English guide to Kafka, RabbitMQ, databases, Docker, Kubernetes, Helm, Terraform and cloud operations. Learn what each part does, why we used it, and the correct order to work.</p><div class="tags"><span>Concepts</span><span>Flowcharts</span><span>Step-by-step runbooks</span><span>Laptop vs server</span><span>Recovery</span></div></header><div class="tools"><input id="search" aria-label="Find chapters" placeholder="Find a topic: partition, tunnel, PVC, password…"><button id="answers">Show / hide answers</button><button id="print">Print / PDF</button></div><section id="chapter-01" data-title="01 · Start with the problem"><h2>01 · Start with the problem</h2>
+<p>GridWatch monitors electricity substations. A sensor reports a temperature or load. If a value is too high, the system creates a maintenance work order and sends a technician an email.</p>
+<p>You built more than three Java applications. You practised how to move data between applications, keep data safe, package applications, run them locally and in AWS, and review infrastructure changes before applying them.</p>
+<p><strong>How to use this guide:</strong> read the concepts first, follow the numbered flow, then try the checkpoint. Commands are examples to study, not a script to paste from top to bottom. Some create resources or delete data; their purpose is stated beside them.</p>
+<p><strong>Snapshot:</strong> based on our practice and the repository checked on 27 December 2026. The EC2 machine was deleted at the end of the session. Its old IP addresses are no longer connection instructions. The ECR repositories and the infrastructure configuration remain. No current AWS cost or free-tier entitlement is assumed here.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One application; two deployment paths. Terraform builds AWS resources; Helm manages Kubernetes resources." viewBox="0 0 760 390"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M380.0,85 L180.0,150" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="239.2" y="98.5" width="81.6" height="18" fill="#fff" rx="4"/><text x="280.0" y="110.5" text-anchor="middle" font-size="12" fill="#43536a">local images</text><path d="M380.0,85 L580.0,150" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="429.0" y="98.5" width="102.0" height="18" fill="#fff" rx="4"/><text x="480.0" y="110.5" text-anchor="middle" font-size="12" fill="#43536a">registry images</text><path d="M180.0,220 L180.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="139.2" y="233.5" width="81.6" height="18" fill="#fff" rx="4"/><text x="180.0" y="245.5" text-anchor="middle" font-size="12" fill="#43536a">render chart</text><path d="M580.0,220 L580.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="498.4" y="233.5" width="163.2" height="18" fill="#fff" rx="4"/><text x="580.0" y="245.5" text-anchor="middle" font-size="12" fill="#43536a">provision with Terraform</text><rect x="240" y="15" width="280" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="42" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Java source + Dockerfiles</text><text x="380.0" y="63" text-anchor="middle" font-size="12" fill="#43536a">Build application images</text><rect x="30" y="150" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="180.0" y="177" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Path A: laptop Kubernetes</text><text x="180.0" y="198" text-anchor="middle" font-size="12" fill="#43536a">Load images into kind</text><rect x="430" y="150" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="580.0" y="177" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Path B: AWS</text><text x="580.0" y="198" text-anchor="middle" font-size="12" fill="#43536a">Push images to ECR</text><rect x="30" y="285" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="180.0" y="312" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Helm release</text><text x="180.0" y="333" text-anchor="middle" font-size="12" fill="#43536a">Pods + Services + PVC</text><rect x="430" y="285" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="580.0" y="312" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">EC2 + Docker Compose</text><text x="580.0" y="333" text-anchor="middle" font-size="12" fill="#43536a">Pull ECR images; run containers</text></svg><figcaption>One application; two deployment paths. Terraform builds AWS resources; Helm manages Kubernetes resources.</figcaption></figure>
+<h3>The layers, in easy words</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question it answers</th>
+<th>What you used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business logic</td>
+<td>What should happen to a reading?</td>
+<td>Java + Spring Boot</td>
+</tr>
+<tr>
+<td>Messaging</td>
+<td>How can services communicate without being available at the same moment?</td>
+<td>Kafka + RabbitMQ</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>What must survive application restarts?</td>
+<td>PostgreSQL + persistent storage</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>How do we run the same application elsewhere?</td>
+<td>Docker images</td>
+</tr>
+<tr>
+<td>Local orchestration</td>
+<td>How do we start several containers on one machine?</td>
+<td>Docker Compose</td>
+</tr>
+<tr>
+<td>Cluster orchestration</td>
+<td>How do we keep desired application copies running?</td>
+<td>Kubernetes + kind</td>
+</tr>
+<tr>
+<td>Kubernetes packaging</td>
+<td>How do we reuse and version a set of manifests?</td>
+<td>Helm</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>How do we describe cloud resources in files?</td>
+<td>Terraform</td>
+</tr>
+<tr>
+<td>Cloud services</td>
+<td>Where do the server and private images live?</td>
+<td>EC2 + ECR + IAM + VPC</td>
+</tr>
+<tr>
+<td>Delivery and evidence</td>
+<td>How do we review, test and share changes?</td>
+<td>Git, pull requests, CI, metrics and logs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important relationship:</strong> EC2 is a virtual machine; ECR is image storage. ECR does not run containers. Terraform created AWS resources. On EC2, Docker Compose started the applications. Our local Kubernetes practice used Helm. We did not deploy an AWS Kubernetes cluster in this exercise.</p></section><section id="chapter-02" data-title="02 · The whole application flow"><h2>02 · The whole application flow</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One reading travels through the system. Storage and messaging have different jobs." viewBox="0 0 760 540"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M310,55.0 L450,55.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="36.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="48.0" text-anchor="middle" font-size="12" fill="#43536a">publish</text><path d="M590.0,90 L590.0,160" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="564.0" y="106.0" width="52" height="18" fill="#fff" rx="4"/><text x="590.0" y="118.0" text-anchor="middle" font-size="12" fill="#43536a">consume</text><path d="M450,195.0 L310,195.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="176.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="188.0" text-anchor="middle" font-size="12" fill="#43536a">save</text><path d="M590.0,230 L590.0,300" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="549.2" y="246.0" width="81.6" height="18" fill="#fff" rx="4"/><text x="590.0" y="258.0" text-anchor="middle" font-size="12" fill="#43536a">after commit</text><path d="M450,335.0 L310,335.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="316.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="328.0" text-anchor="middle" font-size="12" fill="#43536a">deliver</text><path d="M170.0,370 L170.0,440" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="144.0" y="386.0" width="52" height="18" fill="#fff" rx="4"/><text x="170.0" y="398.0" text-anchor="middle" font-size="12" fill="#43536a">SMTP</text><path d="M170.0,370 L590.0,440" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="386.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="398.0" text-anchor="middle" font-size="12" fill="#43536a">record</text><rect x="30" y="20" width="280" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="170.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">1. Ingest</text><text x="170.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Validate HTTP request; assign reading ID</text><rect x="450" y="20" width="280" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="590.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">2. Kafka</text><text x="590.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Keep the reading event</text><rect x="450" y="160" width="280" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="590.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">3. Alert</text><text x="590.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">Read event; apply threshold</text><rect x="30" y="160" width="280" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="170.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">PostgreSQL: gridwatch</text><text x="170.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">Store reading and work order</text><rect x="450" y="300" width="280" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="590.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">4. RabbitMQ</text><text x="590.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Route work-order notification</text><rect x="30" y="300" width="280" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="170.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">5. Notifier</text><text x="170.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Record notification; send email</text><rect x="30" y="440" width="280" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="170.0" y="467" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">6. Mailpit</text><text x="170.0" y="488" text-anchor="middle" font-size="12" fill="#43536a">Inspect the test email</text><rect x="450" y="440" width="280" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="590.0" y="467" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">PostgreSQL: notifier</text><text x="590.0" y="488" text-anchor="middle" font-size="12" fill="#43536a">Notification history</text></svg><figcaption>One reading travels through the system. Storage and messaging have different jobs.</figcaption></figure>
+<h3>Follow one reading</h3>
+<ol>
+<li>A client sends JSON to <code>POST /api/readings</code> on ingest.</li>
+<li>Ingest validates the fields, assigns a reading ID, and publishes a Kafka event. A successful response means the reading was accepted, not that an email has already arrived.</li>
+<li>Alert consumes the event, checks whether the reading ID already exists, and stores the reading in the <code>gridwatch</code> database.</li>
+<li>If the temperature is above 90, or load is above 100, alert opens a work order.</li>
+<li>After the database transaction commits, alert publishes the work-order event to RabbitMQ.</li>
+<li>RabbitMQ routes a copy to the notifier queue and a copy to the audit queue according to their bindings.</li>
+<li>Notifier checks notification history, sends the email through SMTP, and records the notification in the <code>notifier</code> database.</li>
+<li>Mailpit catches the email so you can inspect it without emailing real technicians.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Main job</th>
+<th>Interface used in this project</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ingest</td>
+<td>Accept and publish readings</td>
+<td>HTTP 8082; Kafka producer</td>
+</tr>
+<tr>
+<td>alert</td>
+<td>Store readings; apply limits; manage work orders</td>
+<td>HTTP 8081; Kafka consumer; RabbitMQ publisher</td>
+</tr>
+<tr>
+<td>notifier</td>
+<td>Deliver work-order emails</td>
+<td>RabbitMQ consumer; SMTP client; HTTP management/health 8083</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>Store application records</td>
+<td>TCP 5432</td>
+</tr>
+<tr>
+<td>Kafka</td>
+<td>Retain reading events</td>
+<td>Compose apps: <code>kafka:29092</code>; local chart: <code>kafka:9092</code></td>
+</tr>
+<tr>
+<td>RabbitMQ</td>
+<td>Route work-order messages to queues</td>
+<td>AMQP 5672; management UI 15672 when exposed</td>
+</tr>
+<tr>
+<td>Mailpit</td>
+<td>Catch test email</td>
+<td>SMTP 1025; web UI 8025</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Two databases, one database server:</strong> alert owns data in <code>gridwatch</code>; notifier owns data in <code>notifier</code>. They share a PostgreSQL process in this practice setup. “Each service owns its data” does not mean you created two separate database servers.</p>
+<details><summary>Check yourself: why does an accepted HTTP request not prove email delivery?</summary><p>The work happens asynchronously. Kafka consumption, database processing, RabbitMQ routing and email delivery happen after the request is accepted. Check the downstream result as well.</p></details></section><section id="chapter-03" data-title="03 · Kafka: a retained stream of events"><h2>03 · Kafka: a retained stream of events</h2>
+<h3>Why it is here</h3>
+<p>Imagine ingest calls alert directly. If alert is down, ingest must fail, wait, or implement another place to keep work. Kafka gives the producer and consumer a buffer between them. Readings can wait while alert is temporarily unavailable, within retention and storage limits.</p>
+<p>An <strong>event</strong> is a fact: “substation DEV-01 reported temperature 95.5.” A Kafka <strong>topic</strong> is a named stream of such facts. A <strong>broker</strong> is a Kafka server. A <strong>producer</strong> writes records; a <strong>consumer</strong> reads them. Our practice uses one broker, so it is not a highly available Kafka cluster.</p>
+<h3>The words that explain scaling</h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Easy explanation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topic</td>
+<td>Named stream</td>
+<td><code>gridwatch.readings</code></td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>One ordered lane inside the topic</td>
+<td>Three partitions in the topic declaration</td>
+</tr>
+<tr>
+<td>Offset</td>
+<td>Record position within one partition</td>
+<td>Partition 1, offset 42</td>
+</tr>
+<tr>
+<td>Key</td>
+<td>Input used to choose the partition</td>
+<td><code>substationId</code></td>
+</tr>
+<tr>
+<td>Consumer group</td>
+<td>Readers sharing a group's work</td>
+<td><code>alert.gridwatch</code></td>
+</tr>
+<tr>
+<td>Committed offset</td>
+<td>The group's saved reading position</td>
+<td>A bookmark for each partition</td>
+</tr>
+<tr>
+<td>Lag</td>
+<td>Difference between end position and consumer progress</td>
+<td>Waiting readings</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Time/size policy for keeping records</td>
+<td>Configurable; not “forever”</td>
+</tr>
+<tr>
+<td>DLT</td>
+<td>Topic for records that cannot be handled normally</td>
+<td><code>gridwatch.readings-dlt</code></td>
+</tr>
+</tbody>
+</table>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three partitions shared by two consumers in the same group. A separate group gets its own reading positions." viewBox="0 0 760 340"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M125.0,95 L210.0,230" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="140.3" y="143.5" width="54.4" height="18" fill="#fff" rx="4"/><text x="167.5" y="155.5" text-anchor="middle" font-size="12" fill="#43536a">assigned</text><path d="M380.0,95 L210.0,230" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="267.8" y="143.5" width="54.4" height="18" fill="#fff" rx="4"/><text x="295.0" y="155.5" text-anchor="middle" font-size="12" fill="#43536a">assigned</text><path d="M635.0,95 L550.0,230" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="565.3" y="143.5" width="54.4" height="18" fill="#fff" rx="4"/><text x="592.5" y="155.5" text-anchor="middle" font-size="12" fill="#43536a">assigned</text><rect x="20" y="25" width="210" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="125.0" y="52" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Partition 0</text><text x="125.0" y="73" text-anchor="middle" font-size="12" fill="#43536a">Offsets 0, 1, 2, ...</text><rect x="275" y="25" width="210" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="380.0" y="52" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Partition 1</text><text x="380.0" y="73" text-anchor="middle" font-size="12" fill="#43536a">Offsets 0, 1, 2, ...</text><rect x="530" y="25" width="210" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="635.0" y="52" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Partition 2</text><text x="635.0" y="73" text-anchor="middle" font-size="12" fill="#43536a">Offsets 0, 1, 2, ...</text><rect x="80" y="230" width="260" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="210.0" y="257" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Alert consumer A</text><text x="210.0" y="278" text-anchor="middle" font-size="12" fill="#43536a">Group: alert.gridwatch</text><rect x="420" y="230" width="260" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="550.0" y="257" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Alert consumer B</text><text x="550.0" y="278" text-anchor="middle" font-size="12" fill="#43536a">Group: alert.gridwatch</text></svg><figcaption>Three partitions shared by two consumers in the same group. A separate group gets its own reading positions.</figcaption></figure>
+<p>With three partitions and two alert consumers in the same group, one can receive two partitions and the other one partition. The exact assignment may differ. A fourth consumer in that same group normally has no partition to process. Another consumer group can independently read the topic with its own offsets.</p>
+<p><strong>Order is per partition.</strong> Keeping the same key and stable partitioning normally keeps a substation's readings together. It does not create one global order across every partition. Changing the partition count can change key placement.</p>
+<h3>Correct implementation flow</h3>
+<ol>
+<li>Define the reading JSON: ID, substation, sensor type, value and time.</li>
+<li>Create the topic with the intended partition count and replication factor.</li>
+<li>Configure the producer's bootstrap address and JSON serialization.</li>
+<li>Send with the substation ID as key; handle send failures before claiming acceptance.</li>
+<li>Configure the consumer group and deserialization.</li>
+<li>Validate and process the event inside the application transaction.</li>
+<li>Commit progress only according to the chosen success/error handling policy.</li>
+<li>Retry temporary failures; route permanently invalid or exhausted records to the DLT.</li>
+<li>Test downtime, duplicate delivery, lag and recovery.</li>
+</ol>
+<p><strong>Duplicate delivery is possible.</strong> A consumer may save data and crash before committing its offset. Kafka can deliver that record again. The reading ID and database constraint help make the operation idempotent: repeating it should not create a second business result. An existence check alone is not a complete concurrency guarantee; database constraints matter too.</p>
+<h3>Useful inspection commands — EC2 shell</h3>
+<pre><code class="language-bash">docker compose --env-file .env.ec2 -f docker-compose.ec2.yml exec kafka \
+  /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 \
+  --describe --topic gridwatch.readings
+
+docker compose --env-file .env.ec2 -f docker-compose.ec2.yml exec kafka \
+  /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 \
+  --describe --group alert.gridwatch
+</code></pre>
+<p>Look for partition leaders, assigned consumers and lag. A single broker with replication factor one has no broker-failure redundancy. Keeping events in Kafka is useful, but a disk loss can still lose those events.</p>
+<p><strong>Network trap we fixed:</strong> inside a container, <code>localhost</code> means that container. Alert must contact the Kafka service address, not its own loopback. Kafka's advertised listeners must also return an address the client can reach; fixing only the bootstrap address is not always enough.</p></section><section id="chapter-04" data-title="04 · RabbitMQ: route messages and track delivery"><h2>04 · RabbitMQ: route messages and track delivery</h2>
+<h3>Why a second messaging system?</h3>
+<p>Kafka was used for the sensor history stream. RabbitMQ was used for routing work-order notifications to workers. This is a learning design, not a rule that every system needs both. Either product can support more patterns than this exercise uses.</p>
+<p>A <strong>queue</strong> holds pending messages. An <strong>exchange</strong> receives published messages and routes them. A <strong>binding</strong> connects an exchange to a queue with a routing rule. A <strong>routing key</strong> is the label attached by the publisher.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An exchange can copy one event to two queues. Workers on the same queue share that queue’s work." viewBox="0 0 760 410"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M380.0,90 L180.0,160" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="239.2" y="106.0" width="81.6" height="18" fill="#fff" rx="4"/><text x="280.0" y="118.0" text-anchor="middle" font-size="12" fill="#43536a">work-order.*</text><path d="M380.0,90 L580.0,160" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="439.2" y="106.0" width="81.6" height="18" fill="#fff" rx="4"/><text x="480.0" y="118.0" text-anchor="middle" font-size="12" fill="#43536a">work-order.*</text><path d="M180.0,230 L180.0,300" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="152.8" y="246.0" width="54.4" height="18" fill="#fff" rx="4"/><text x="180.0" y="258.0" text-anchor="middle" font-size="12" fill="#43536a">delivery</text><path d="M180.0,230 L580.0,300" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="305.2" y="246.0" width="149.6" height="18" fill="#fff" rx="4"/><text x="380.0" y="258.0" text-anchor="middle" font-size="12" fill="#43536a">reject without requeue</text><rect x="230" y="20" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="380.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Topic exchange</text><text x="380.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">gridwatch.work-orders</text><rect x="25" y="160" width="310" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="180.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notifier queue</text><text x="180.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">notifier.work-orders</text><rect x="425" y="160" width="310" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="580.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Audit queue</text><text x="580.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">audit.work-orders</text><rect x="25" y="300" width="310" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="180.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notifier listener</text><text x="180.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Send email, then acknowledge</text><rect x="425" y="300" width="310" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="580.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Dead-letter queue</text><text x="580.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Failed messages for inspection</text></svg><figcaption>An exchange can copy one event to two queues. Workers on the same queue share that queue’s work.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>GridWatch value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Topic exchange</td>
+<td><code>gridwatch.work-orders</code></td>
+<td>Routing desk</td>
+</tr>
+<tr>
+<td>Binding</td>
+<td><code>work-order.*</code></td>
+<td>Match one word after the dot</td>
+</tr>
+<tr>
+<td>Notifier queue</td>
+<td><code>notifier.work-orders</code></td>
+<td>Notifications waiting for a worker</td>
+</tr>
+<tr>
+<td>Audit queue</td>
+<td><code>audit.work-orders</code></td>
+<td>Independent copy for audit processing</td>
+</tr>
+<tr>
+<td>Failed-message queue</td>
+<td><code>notifier.work-orders.dlq</code></td>
+<td>Park failures for inspection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Source-code detail:</strong> our publisher builds the routing key from the enum, lowercased. An opened work order currently uses <code>work-order.open</code>; a closed one uses <code>work-order.closed</code>. Some older project notes say <code>work-order.created</code>. Use the live publisher/configuration as the source of truth.</p>
+<h3>Delivery words</h3>
+<ul>
+<li><strong>Acknowledgement (ack):</strong> the consumer says it successfully handled a delivery. The broker can remove that delivery from the queue.</li>
+<li><strong>Reject/nack:</strong> processing failed. Depending on the configuration, the delivery can be requeued or dead-lettered.</li>
+<li><strong>Publisher confirm:</strong> the broker confirms a publication to the sender. This is different from the consumer's acknowledgement.</li>
+<li><strong>Durable queue:</strong> its definition survives a broker restart when the broker's storage survives.</li>
+<li><strong>Persistent message:</strong> requests durable storage for a message. Persistence, durable queues and publisher confirms address different failure points.</li>
+<li><strong>Prefetch:</strong> limits how many deliveries a worker holds unacknowledged, helping distribute work.</li>
+</ul>
+<h3>Correct setup and processing flow</h3>
+<ol>
+<li>Declare the exchange, queues and bindings before sending business traffic.</li>
+<li>Save the work order in PostgreSQL.</li>
+<li>Publish its event after the database commit, using the expected exchange and routing key.</li>
+<li>The exchange routes copies to matching queues. Multiple workers on one queue compete for deliveries; they do not each get a copy.</li>
+<li>The notifier validates the message and checks its business identifier against notification history.</li>
+<li>It attempts the work. On success, the listener completes and acknowledgement follows the configured listener mode.</li>
+<li>Retry temporary errors with a limit. Do not retry malformed data forever.</li>
+<li>Reject exhausted deliveries to the configured dead-letter route; investigate before replaying them.</li>
+</ol>
+<p><strong>A missing binding can lose a publication.</strong> An unroutable message may be discarded depending on settings. Use mandatory returns/alternate routing and publisher confirms where required; inspect queue bindings rather than assuming “published” means “queued.”</p>
+<h3>What the dashboard tells you</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Next question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ready rises</td>
+<td>Messages are waiting</td>
+<td>Is notifier running and connected?</td>
+</tr>
+<tr>
+<td>Unacked stays high</td>
+<td>Workers received messages but have not acknowledged</td>
+<td>Is processing slow or blocked?</td>
+</tr>
+<tr>
+<td>DLQ rises</td>
+<td>Messages exhausted the normal path</td>
+<td>What error and dead-letter reason occurred?</td>
+</tr>
+<tr>
+<td>Queue is empty, no email</td>
+<td>Delivery may have completed, failed earlier, or never routed</td>
+<td>Follow publisher, binding, listener and SMTP evidence</td>
+</tr>
+</tbody>
+</table>
+<h3>The reliability limit to understand</h3>
+<p>Publishing <strong>after commit</strong> avoids announcing a rolled-back work order. However, the process can crash after the database commit and before RabbitMQ accepts the publication. The current code does not show a transactional outbox to close this gap.</p>
+<p>Similarly, SMTP email is not part of the PostgreSQL transaction. Email may be sent and then the database transaction may fail. A retry could send it again. The notification table helps skip normal redeliveries, but it does not prove exactly-once email under every crash. An outbox and a delivery strategy with idempotency support are follow-up improvements, not features we already proved.</p>
+<details><summary>Check yourself: two queues or two workers?</summary><p>Two matching queues receive independent copies. Two workers reading the same queue share deliveries. Use separate queues when both systems must independently receive the event.</p></details></section><section id="chapter-05" data-title="05 · PostgreSQL, Flyway and safe data"><h2>05 · PostgreSQL, Flyway and safe data</h2>
+<p>PostgreSQL stores durable business records. A <strong>table</strong> holds rows. A <strong>primary key</strong> identifies a row. A <strong>transaction</strong> groups database operations so they commit or roll back together. That transaction does not automatically include Kafka, RabbitMQ or SMTP.</p>
+<p><strong>Flyway</strong> applies ordered SQL migration files. It records applied migrations in <code>flyway_schema_history</code>. This lets a new environment create the same schema and lets later schema changes be reviewed in Git. Editing a previously applied migration is usually the wrong way to change a deployed database; add a new migration.</p>
+<h3>Correct data flow</h3>
+<ol>
+<li>Start PostgreSQL on persistent storage.</li>
+<li>Initialize the required databases and database users on a new cluster.</li>
+<li>Let Flyway apply the versioned schema migrations.</li>
+<li>Start applications with matching connection details and credentials.</li>
+<li>Use primary keys and constraints to protect data rules.</li>
+<li>Back up, test restoration, and keep a recovery procedure.</li>
+</ol>
+<p><strong>A container restart is not the same as a container replacement.</strong> A container's writable layer can survive stopping and starting that same container, but it is discarded when that container is removed. Store database files in a volume, not only in the container layer.</p>
+<h3>The password trap we encountered</h3>
+<p>The official PostgreSQL container uses its initialization password when creating a new data directory. RabbitMQ's default-user initialization also does not replace an already stored user's password merely because an environment variable changes.</p>
+<p>Changing <code>.env.ec2</code> alone makes applications use a new password while an existing database or broker may still expect the old one. For valuable data, change the stored credentials using the server's supported administration procedure and coordinate client configuration. For disposable test data, deliberately recreate the relevant storage, then initialize with the new passwords. Never use volume deletion as a routine password-rotation method for real data.</p></section><section id="chapter-06" data-title="06 · Docker and Compose: run the application together"><h2>06 · Docker and Compose: run the application together</h2>
+<p>An <strong>image</strong> is a packaged application template. A <strong>container</strong> is an instance created from an image. An image is not a running process. A <strong>Dockerfile</strong> describes how to build it. A <strong>registry</strong> stores and distributes images.</p>
+<p>Our Java Dockerfiles build a JAR and run it using a Java runtime. A multi-stage build separates the build tools from the final runtime image. The final image should not contain your private environment file or AWS access keys.</p>
+<p><strong>Docker Compose</strong> describes multiple containers, their networks, environment, dependencies and volumes in one YAML file. In this practice it manages one host at a time.</p>
+<h3>Correct local flow — laptop, repository root</h3>
+<ol>
+<li>Make a private <code>.env</code> from the example and choose local development passwords.</li>
+<li>Review the Compose services, ports, database initialization and volumes.</li>
+<li>Build the application images and start the dependencies and applications.</li>
+<li>Check health and logs; send a test reading and inspect a new email.</li>
+<li>Change one piece, restart/recreate as required, then repeat the test.</li>
+</ol>
+<pre><code class="language-powershell">docker compose config --quiet
+docker compose up -d --build
+docker compose ps -a
+docker compose logs --tail 100 alert notifier
+</code></pre>
+<p><code>config --quiet</code> validates without dumping the resolved passwords. Plain <code>docker compose config</code> can print secret values after interpolation; do not paste it publicly.</p>
+<h3>Port mapping and addresses</h3>
+<pre><code class="language-yaml">ports:
+  - &quot;127.0.0.1:8082:8082&quot;
+</code></pre>
+<p>Read this as <strong>host address : host port : container port</strong>. Only the EC2 host's loopback interface publishes this API. The application inside the container normally still listens on a container-reachable address, such as <code>0.0.0.0</code>. Binding the application itself only to its container loopback can break Docker forwarding.</p>
+<table>
+<thead>
+<tr>
+<th>Where the caller runs</th>
+<th>Database address</th>
+<th>Kafka address</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>App in Compose network</td>
+<td><code>db:5432</code></td>
+<td><code>kafka:29092</code></td>
+<td>Docker service DNS</td>
+</tr>
+<tr>
+<td>App in local kind namespace</td>
+<td><code>postgres:5432</code></td>
+<td><code>kafka:9092</code></td>
+<td>Kubernetes Service DNS</td>
+</tr>
+<tr>
+<td>Laptop through tunnel</td>
+<td>Not publicly exposed</td>
+<td>Not publicly exposed</td>
+<td>Tunnel only the specific ports you need</td>
+</tr>
+</tbody>
+</table>
+<h3>Health and restart are different</h3>
+<p>A <strong>healthcheck</strong> asks whether the service is working. <code>depends_on</code> with <code>service_healthy</code> can wait for a dependency during Compose startup. A <strong>restart policy</strong> tells Docker what to do when a container exits or the daemon restarts. A health status alone does not automatically restart an unhealthy container.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>On ordinary container exit</th>
+<th>After Docker daemon restart</th>
+<th>If you manually stopped it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no</code></td>
+<td>No automatic restart</td>
+<td>No automatic restart</td>
+<td>Remains stopped</td>
+</tr>
+<tr>
+<td><code>always</code></td>
+<td>Restart</td>
+<td>Restart</td>
+<td>Stays stopped until daemon restart or manual start</td>
+</tr>
+<tr>
+<td><code>unless-stopped</code></td>
+<td>Restart</td>
+<td>Restart if it was not manually stopped</td>
+<td>Remains stopped across daemon restart</td>
+</tr>
+</tbody>
+</table>
+<p>We added <code>restart: unless-stopped</code> to all seven core services, recreated/applied the containers, checked their actual policies, rebooted the host and verified all seven returned. A daemon restart does not rerun Compose's health-based dependency ordering; applications still need sensible retry/reconnection behavior.</p>
+<p><strong>Apply a changed Compose setting with <code>up -d</code>.</strong> A plain <code>restart</code> restarts existing containers; it does not apply the new configuration. <code>down</code> removes containers and the Compose network; <code>down -v</code> also removes the declared named volumes and can delete database/broker data.</p></section><section id="chapter-07" data-title="07 · Kubernetes: keep desired state running"><h2>07 · Kubernetes: keep desired state running</h2>
+<p>Compose and Kubernetes both describe applications, but their operation differs. Kubernetes continuously reconciles desired objects with actual cluster state. If a Deployment needs two Pods and one disappears, a controller creates a replacement. Docker restart policies also provide local recovery; Kubernetes adds cluster scheduling, controllers and a richer resource model.</p>
+<p><strong>kind</strong> runs Kubernetes nodes as Docker containers on your laptop. It is a learning/test cluster, not your EC2 machine. <strong>kubectl</strong> is the client. A <strong>context</strong> selects a cluster, credentials and a default namespace. We used <code>kind-gridwatch</code> and namespace <code>default</code>.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Controllers keep Pods running; Services give callers a stable address." viewBox="0 0 760 390"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M175.0,90 L175.0,145" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="149.0" y="98.5" width="52" height="18" fill="#fff" rx="4"/><text x="175.0" y="110.5" text-anchor="middle" font-size="12" fill="#43536a">manages</text><path d="M175.0,215 L175.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="149.0" y="231.0" width="52" height="18" fill="#fff" rx="4"/><text x="175.0" y="243.0" text-anchor="middle" font-size="12" fill="#43536a">creates</text><path d="M175.0,215 L585.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="231.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="243.0" text-anchor="middle" font-size="12" fill="#43536a">creates</text><path d="M585.0,90 L175.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="329.0" y="168.5" width="102.0" height="18" fill="#fff" rx="4"/><text x="380.0" y="180.5" text-anchor="middle" font-size="12" fill="#43536a">ready endpoints</text><path d="M585.0,90 L585.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="534.0" y="168.5" width="102.0" height="18" fill="#fff" rx="4"/><text x="585.0" y="180.5" text-anchor="middle" font-size="12" fill="#43536a">ready endpoints</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Deployment: alert</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Desired replicas = 2</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Service: alert</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Select app=alert Pods</text><rect x="25" y="145" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="172" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">ReplicaSet</text><text x="175.0" y="193" text-anchor="middle" font-size="12" fill="#43536a">Maintain the desired Pod count</text><rect x="25" y="285" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="175.0" y="312" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Alert Pod A</text><text x="175.0" y="333" text-anchor="middle" font-size="12" fill="#43536a">Container + environment</text><rect x="435" y="285" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="585.0" y="312" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Alert Pod B</text><text x="585.0" y="333" text-anchor="middle" font-size="12" fill="#43536a">Container + environment</text></svg><figcaption>Controllers keep Pods running; Services give callers a stable address.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Easy explanation</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cluster</td>
+<td>The managed set of nodes</td>
+<td>Correct context</td>
+</tr>
+<tr>
+<td>Node</td>
+<td>Machine running workloads</td>
+<td>Capacity and Ready state</td>
+</tr>
+<tr>
+<td>Pod</td>
+<td>Smallest scheduled unit; containers share its network</td>
+<td>Status, logs and restarts</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Desired Pod template and replica count</td>
+<td>Rollout and available replicas</td>
+</tr>
+<tr>
+<td>ReplicaSet</td>
+<td>Keeps the desired number of matching Pods</td>
+<td>Normally managed by Deployment</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Stable name/address in front of selected endpoints</td>
+<td>Matching labels and ready endpoints</td>
+</tr>
+<tr>
+<td>ConfigMap</td>
+<td>Non-secret configuration</td>
+<td>Correct keys and mounts</td>
+</tr>
+<tr>
+<td>Secret</td>
+<td>Sensitive configuration object</td>
+<td>Access control; no public manifests</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Logical scope for names and access</td>
+<td>Same namespace as dependencies</td>
+</tr>
+<tr>
+<td>PVC</td>
+<td>Request for persistent storage</td>
+<td>Bound status and actual Pod mount</td>
+</tr>
+<tr>
+<td>PV</td>
+<td>Storage resource bound to a claim</td>
+<td>Storage location and reclaim policy</td>
+</tr>
+<tr>
+<td>StorageClass</td>
+<td>Rules for provisioning storage</td>
+<td>Provisioner, binding mode, reclaim behavior</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Labels join objects together.</strong> If the Service selects <code>app: alert</code>, the Pod template must have that label. A running Pod with a wrong label can still be unreachable through the Service.</p>
+<h3>Three Service types</h3>
+<ul>
+<li><strong>ClusterIP:</strong> reachable inside the cluster; the default. We used port-forwarding to access local practice services.</li>
+<li><strong>NodePort:</strong> publishes a port on nodes, subject to network/firewall reachability.</li>
+<li><strong>LoadBalancer:</strong> asks for a supported external load balancer; behavior depends on the environment/provider.</li>
+</ul>
+<h3>Startup, readiness and liveness</h3>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Question</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Init container</td>
+<td>Has prerequisite setup/waiting finished?</td>
+<td>App container waits for successful completion</td>
+</tr>
+<tr>
+<td>Startup probe</td>
+<td>Has this slow-starting app started?</td>
+<td>Delays normal readiness/liveness probing; repeated failure can restart container</td>
+</tr>
+<tr>
+<td>Readiness probe</td>
+<td>Should this Pod receive Service traffic now?</td>
+<td>Controls ready endpoints; does not itself restart it</td>
+</tr>
+<tr>
+<td>Liveness probe</td>
+<td>Is the app stuck and needing restart?</td>
+<td>Restarts container after configured failures</td>
+</tr>
+</tbody>
+</table>
+<p>Our chart has a PostgreSQL wait init container for alert and notifier. It runs an authenticated <code>SELECT 1</code> against the specific application database. It cannot create a missing database or fix a wrong password. The chart inspection did not establish that all three probe types are implemented; they are concepts for improvement.</p>
+<h3>Correct learning/deployment flow — laptop</h3>
+<ol>
+<li>Check Docker and the kind cluster; select the intended context explicitly.</li>
+<li>Build the three local images, then load them into the kind nodes.</li>
+<li>Supply the private Secret, non-secret configuration and persistent storage.</li>
+<li>Review the manifests or rendered Helm chart before applying changes.</li>
+<li>Deploy dependencies and applications; inspect rollout, readiness and logs.</li>
+<li>Port-forward an API and Mailpit, then test the whole event path.</li>
+<li>Delete a stateless test Pod and verify replacement; do not casually restart an ephemeral database.</li>
+</ol>
+<pre><code class="language-powershell">kubectl --context kind-gridwatch get nodes
+kubectl --context kind-gridwatch -n default get pods,svc,pvc
+kind load docker-image gridwatch-ingest:v2 gridwatch-alert:v2 gridwatch-notifier:v2 --name gridwatch
+kubectl --context kind-gridwatch -n default rollout status deployment/alert
+kubectl --context kind-gridwatch -n default logs deployment/alert --tail=100
+kubectl --context kind-gridwatch -n default describe pod POD_NAME
+</code></pre>
+<p>The local chart's app images use <code>imagePullPolicy: Never</code>: Kubernetes expects those images on the node already. This is appropriate for this kind workflow, not an ECR deployment recipe. A remote cluster needs reachable registry references and suitable pull authentication/permissions.</p></section><section id="chapter-08" data-title="08 · Helm: package Kubernetes resources"><h2>08 · Helm: package Kubernetes resources</h2>
+<p>A <strong>chart</strong> is a reusable Kubernetes application package. <code>Chart.yaml</code> describes the package; <code>values.yaml</code> supplies defaults; <code>templates/</code> contains manifests with substitutions. A <strong>release</strong> is an installed chart instance, such as <code>gridwatch</code>. A <strong>revision</strong> is a recorded release update.</p>
+<p><strong>Rendering</strong> means combining templates and values to produce ordinary Kubernetes YAML. Helm does not replace Kubernetes; it submits and tracks those Kubernetes resources.</p>
+<h3>Correct flow — laptop, repository root</h3>
+<ol>
+<li>Keep the chart as the deployment source of truth; avoid manually maintaining duplicate manifests.</li>
+<li>Prepare the required external Secret. Our chart references <code>gridwatch-secrets</code>; it does not own/create it.</li>
+<li>Review image versions, replicas, storage and credentials. Back up before risky stateful rollouts.</li>
+<li>Lint and render. Then perform an appropriate dry run/diff; protect any output containing secrets.</li>
+<li>Install or upgrade the intended release/context/namespace.</li>
+<li>Check release status, Pod rollout, logs and the end-to-end business result.</li>
+</ol>
+<pre><code class="language-powershell">helm lint .\helm\gridwatch --strict
+helm template gridwatch .\helm\gridwatch
+helm status gridwatch --kube-context kind-gridwatch -n default
+helm history gridwatch --kube-context kind-gridwatch -n default
+</code></pre>
+<p>After storage/data review, the normal deployment command is:</p>
+<pre><code class="language-powershell">helm upgrade --install gridwatch .\helm\gridwatch `
+  --kube-context kind-gridwatch -n default --wait --timeout 5m
+</code></pre>
+<p><code>--wait</code> waits for relevant Kubernetes readiness conditions. It does not prove that a new reading produces an email. <code>helm rollback</code> restores a previous release revision; it does not undo database contents or reverse every schema migration.</p>
+<h3>Errors we actually solved</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Correct lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field-manager conflict on image</td>
+<td>kubectl and Helm both managed the same field</td>
+<td>Choose an owner; inspect live and rendered values before using conflict override</td>
+</tr>
+<tr>
+<td>Existing PVC cannot be imported</td>
+<td>Claim lacked Helm release ownership metadata</td>
+<td>Adopt only the intended resource after verifying release/namespace; do not delete data just to satisfy Helm</td>
+</tr>
+<tr>
+<td>Recreate strategy rejected</td>
+<td>Live <code>rollingUpdate</code> settings remained while strategy became <code>Recreate</code></td>
+<td>Remove the incompatible field, then review/apply again</td>
+</tr>
+<tr>
+<td>PVC Bound but live DB still temporary</td>
+<td>Claim existed but DB Pod did not mount it</td>
+<td>Check the actual Pod's volumes, volumeMounts and <code>data_directory</code></td>
+</tr>
+</tbody>
+</table>
+<p>We used Helm 4 conflict handling during recovery. <code>--force-conflicts</code> is not a default fix for every upgrade error. Keep it as a deliberately reviewed recovery option. The single PostgreSQL Deployment uses <code>Recreate</code> to avoid overlap during its rollout, but a Deployment is not a complete production database operator/HA solution.</p></section><section id="chapter-09" data-title="09 · The PostgreSQL migration we performed"><h2>09 · The PostgreSQL migration we performed</h2>
+<p>Originally, the live PostgreSQL Pod had only the initialization-script mount, not a persistent data mount. A separate restore-test Pod used the <code>postgres-data</code> PVC. The claim being Bound did not protect the original Pod's data.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A backup is trusted only after a restore test. A PVC alone does not move existing data." viewBox="0 0 760 420"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M325,55.0 L435,55.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="36.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="48.0" text-anchor="middle" font-size="12" fill="#43536a">copy</text><path d="M585.0,90 L585.0,165" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="547.6" y="108.5" width="74.8" height="18" fill="#fff" rx="4"/><text x="585.0" y="120.5" text-anchor="middle" font-size="12" fill="#43536a">test passed</text><path d="M435,200.0 L325,200.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="339.2" y="181.0" width="81.6" height="18" fill="#fff" rx="4"/><text x="380.0" y="193.0" text-anchor="middle" font-size="12" fill="#43536a">final backup</text><path d="M175.0,235 L175.0,310" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="124.0" y="253.5" width="102.0" height="18" fill="#fff" rx="4"/><text x="175.0" y="265.5" text-anchor="middle" font-size="12" fill="#43536a">cut over safely</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Existing PostgreSQL</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Keep the original data running</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Backup + restore test</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Separate target; verify data</text><rect x="435" y="165" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Pause all writers</text><text x="585.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">Take a final consistent cutover backup</text><rect x="25" y="165" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Restore onto persistent storage</text><text x="175.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">One database process uses PGDATA</text><rect x="25" y="310" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="337" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Verify, then resume</text><text x="175.0" y="358" text-anchor="middle" font-size="12" fill="#43536a">Check counts, access and application flow</text></svg><figcaption>A backup is trusted only after a restore test. A PVC alone does not move existing data.</figcaption></figure>
+<h3>The safe order, and why each step mattered</h3>
+<ol>
+<li><strong>Back up the original instance.</strong> The helper collected database dumps, roles, a manifest and sensitive Secret material. Archive inventory validation proved the archives could be listed, not restored.</li>
+<li><strong>Restore into a separate test target.</strong> We restored all three database archives with <code>--exit-on-error</code>. We checked tables and record counts.</li>
+<li><strong>Pause application writers.</strong> Ingest, alert and notifier were scaled to zero. This prevented normal app changes during the final cutover; in a wider environment, stop all other writers too.</li>
+<li><strong>Take a final backup.</strong> Independently timed database dumps are not one atomic multi-database snapshot. Pausing writers gave the application a stable cutover point.</li>
+<li><strong>Restore the final data onto persistent storage.</strong> Use the actual application database names, not only verification databases.</li>
+<li><strong>Ensure one PostgreSQL process owns the data directory.</strong> Stop the restore-test database before the live deployment uses that same directory. <code>ReadWriteOnce</code> is not a database-process lock; multiple Pods on one node can still be a concern.</li>
+<li><strong>Mount the PVC in the live Deployment.</strong> The chart now mounts it at <code>/var/lib/postgresql/data</code> and sets <code>PGDATA=/var/lib/postgresql/data/pgdata</code>.</li>
+<li><strong>Verify the live database, then resume writers.</strong> We verified two readings, one work order and one notification at that snapshot, then restored app replica counts. Those were our test counts, not expected counts for every future run.</li>
+</ol>
+<h3>Inspection commands — laptop</h3>
+<pre><code class="language-powershell">python helm/backup-postgres.py --context kind-gridwatch --namespace default
+kubectl --context kind-gridwatch -n default get pvc
+kubectl --context kind-gridwatch -n default exec deployment/postgres -- psql -U gridwatch -d postgres -c 'SHOW data_directory;'
+kubectl --context kind-gridwatch -n default exec deployment/postgres -- psql -U gridwatch -d gridwatch -c 'SELECT COUNT(*) FROM reading; SELECT COUNT(*) FROM work_order;'
+</code></pre>
+<p>Use the fresh backup script only against the intended existing database. Keep backup folders private: <code>secret.json</code> and SQL role dumps can contain credentials. A manifest and checksums detect some integrity problems; they do not prove semantic correctness or recoverability without a restore test.</p>
+<p><strong>Restore command pattern — isolated restore target only:</strong></p>
+<pre><code class="language-bash">pg_restore -U gridwatch -d verify_gridwatch --exit-on-error --verbose /tmp/database-0.dump
+</code></pre>
+<p>The target database must already exist, and archive paths must refer to the restore environment. Read the manifest to map each archive to its source database; never assume numbering in an unrelated backup. Roles, ownership and permissions must also be handled and checked.</p>
+<p><strong>Local storage limit:</strong> kind's local-path storage is tied to the local node storage. A PVC survives ordinary Pod replacement but is not an off-machine backup and does not guarantee survival of deleting the cluster/node. A <code>Delete</code> reclaim policy can remove provisioned storage when the claim is deleted.</p></section><section id="chapter-10" data-title="10 · Terraform: desired cloud resources in files"><h2>10 · Terraform: desired cloud resources in files</h2>
+<p>Terraform describes infrastructure and calls provider APIs to bring it toward that description. The AWS <strong>provider</strong> is the plugin that knows AWS resources and APIs. It uses configured AWS credentials; Terraform does not create resources only on your laptop when the AWS provider applies a plan.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A review loop: configuration describes intent; state links resource addresses to real AWS objects." viewBox="0 0 760 420"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M175.0,90 L380.0,165" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="251.5" y="108.5" width="52" height="18" fill="#fff" rx="4"/><text x="277.5" y="120.5" text-anchor="middle" font-size="12" fill="#43536a">desired</text><path d="M585.0,90 L380.0,165" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="455.3" y="108.5" width="54.4" height="18" fill="#fff" rx="4"/><text x="482.5" y="120.5" text-anchor="middle" font-size="12" fill="#43536a">observed</text><path d="M380.0,235 L380.0,310" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="253.5" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="265.5" text-anchor="middle" font-size="12" fill="#43536a">approve</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Terraform configuration</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Resources, variables, data, outputs</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">State + AWS refresh</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Tracked IDs and current attributes</text><rect x="230" y="165" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="380.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Plan and human review</text><text x="380.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">Create / change / replace / delete</text><rect x="230" y="310" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="337" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Apply reviewed changes</text><text x="380.0" y="358" text-anchor="middle" font-size="12" fill="#43536a">Call AWS APIs; save updated state</text></svg><figcaption>A review loop: configuration describes intent; state links resource addresses to real AWS objects.</figcaption></figure>
+<h3>The blocks you practised</h3>
+<table>
+<thead>
+<tr>
+<th>Block</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>terraform</code></td>
+<td>Required providers/backend/tool settings</td>
+<td>AWS provider version constraint</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>Configure access to a platform</td>
+<td>AWS region <code>eu-north-1</code></td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>Manage an object lifecycle</td>
+<td>EC2 instance, ECR repository</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td>Read information about an existing object</td>
+<td>Default VPC, selected Amazon Linux AMI</td>
+</tr>
+<tr>
+<td><code>variable</code></td>
+<td>Input supplied to the module</td>
+<td>Allowed SSH CIDR</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Expose a useful resulting value</td>
+<td>Public IP or repository URL map</td>
+</tr>
+<tr>
+<td><code>moved</code></td>
+<td>Record a resource-address rename</td>
+<td>Old policy-attachment label to new label</td>
+</tr>
+</tbody>
+</table>
+<h3>File names and scope</h3>
+<p>Terraform reads the <code>.tf</code> files together in the current module directory. <code>main.tf</code>, <code>iam.tf</code> and <code>outputs.tf</code> are organization conventions, not special execution phases. One provider configuration is normally enough for this module; you do not repeat it in every file. File order does not determine resource creation order; references create dependency relationships.</p>
+<p>Use <code>resource</code> when this configuration should manage a resource. Use <code>data</code> when you only need to look up something that already exists. We looked up the default VPC and Amazon Linux AMI, but created the role, security group, key pair and instance.</p>
+<h3>Correct flow — laptop, inside infra</h3>
+<pre><code class="language-powershell">terraform init
+terraform fmt
+terraform validate
+terraform plan
+terraform apply
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>What it does not prove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>init</code></td>
+<td>Initialize backend and install required providers/modules</td>
+<td>The infrastructure is correct</td>
+</tr>
+<tr>
+<td><code>fmt</code></td>
+<td>Format Terraform files consistently</td>
+<td>Business/security correctness</td>
+</tr>
+<tr>
+<td><code>validate</code></td>
+<td>Check configuration syntax and internal consistency</td>
+<td>AWS permissions, capacity, cost or successful boot</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>Compare desired configuration, tracked state and refreshed objects</td>
+<td>That nothing will change before a later unsaved apply</td>
+</tr>
+<tr>
+<td><code>apply</code></td>
+<td>Review and execute changes; update state</td>
+<td>Application success without further checks</td>
+</tr>
+<tr>
+<td><code>destroy</code></td>
+<td>Plan and remove managed infrastructure in scope</td>
+<td>Safe preservation of data unless designed for it</td>
+</tr>
+</tbody>
+</table>
+<p>Run inside <code>infra</code>, or use the global option before the subcommand:</p>
+<pre><code class="language-powershell">terraform -chdir=infra plan
+</code></pre>
+<p>Read the plan symbols: <code>+</code> create, <code>~</code> update, <code>-</code> delete, and replacement involving both delete/create. Replacement of a server may discard its root-disk Docker volumes. Review resources, dependencies and outputs, not only the total number.</p>
+<p>For a reproducible approval, you can save a plan with <code>terraform plan -out=reviewed.tfplan</code> and apply that specific file. Plan files can contain sensitive data: keep them private and out of Git. Applying a saved plan executes it without the usual new confirmation prompt.</p>
+<h3>State, locking and teamwork</h3>
+<p><code>terraform.tfstate</code> maps a Terraform address such as <code>aws_instance.gridwatch</code> to the real AWS object ID and records attributes. It is not just a list of the fields you typed. The provider also fills in values returned by AWS. State can contain sensitive information; <code>sensitive = true</code> hides some display but does not encrypt the state.</p>
+<p>Two people with independent local state copies can both act on incomplete or conflicting knowledge. A <strong>remote backend</strong> gives the team a shared state location. <strong>Locking</strong> prevents competing Terraform operations against that state while an operation holds the lock. A shared file without locking is not enough; locking also does not block unrelated manual AWS changes.</p>
+<p>The S3 backend supports native lockfiles using <code>use_lockfile = true</code>. Older tutorials may describe DynamoDB locking; the current HashiCorp documentation marks that method deprecated. Add access controls, encryption and versioning, and initialize/migrate state deliberately. The beginner S3 exercise did not automatically configure a remote backend.</p>
+<h3>S3: why we created the first bucket</h3>
+<p>S3 is object storage: a bucket contains objects such as documents or backups. The first bucket was a small Terraform learning exercise: create, inspect and destroy a real AWS resource. Your application did not need that test bucket to send readings. A later dedicated private bucket can store Terraform state, but it requires backend configuration and permissions.</p>
+<p>In the general-purpose shared S3 namespace used in the exercise, bucket names must be unique across accounts within the AWS partition. A Terraform local label such as <code>test</code> is different from the actual bucket name in AWS.</p>
+<h3>Renaming without recreation</h3>
+<p>Changing a Terraform block label changes its resource address. Without a <code>moved</code> block or deliberate state migration, Terraform may plan destroy/create even when the real role/policy pair is unchanged. We kept a <code>moved</code> block for the policy attachment rename. Keep migration history when other state copies/environments may still use the old address.</p></section><section id="chapter-11" data-title="11 · ECR: private image storage"><h2>11 · ECR: private image storage</h2>
+<p>An ECR <strong>registry</strong> belongs to an AWS account/region endpoint. A <strong>repository</strong> is a named collection inside it. A <strong>tag</strong> is a readable image label. A <strong>digest</strong> identifies specific image content.</p>
+<pre><code class="language-text">ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/gridwatch-ingest:v2
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com</code></td>
+<td>Registry address</td>
+</tr>
+<tr>
+<td><code>gridwatch-ingest</code></td>
+<td>Repository</td>
+</tr>
+<tr>
+<td><code>v2</code></td>
+<td>Tag</td>
+</tr>
+</tbody>
+</table>
+<p>The registry address is the same for our three repositories. The repository part changes to <code>gridwatch-alert</code> or <code>gridwatch-notifier</code>.</p>
+<h3>One resource block, three repositories</h3>
+<pre><code class="language-hcl">resource &quot;aws_ecr_repository&quot; &quot;gridwatch&quot; {
+  for_each             = toset([&quot;alert&quot;, &quot;notifier&quot;, &quot;ingest&quot;])
+  name                 = &quot;gridwatch-${each.key}&quot;
+  image_tag_mutability = &quot;IMMUTABLE&quot;
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+}
+
+output &quot;repository_urls&quot; {
+  value = {
+    for service, repository in aws_ecr_repository.gridwatch :
+    service =&gt; repository.repository_url
+  }
+}
+</code></pre>
+<p><code>for_each</code> creates a separately tracked instance for each set member. <code>each.key</code> is the current service name. The output's <code>for</code> expression builds one map: a service name points to its repository URL. Outputs are evaluated from values; they do not need a separate provider.</p>
+<p>The checked configuration now uses <strong>IMMUTABLE</strong> tags. Earlier practice discussed MUTABLE. With MUTABLE, pushing a tag again can point it at new image content. Already running containers do not update automatically; pull and recreate/redeploy deliberately. With IMMUTABLE, publish a new tag instead of overwriting an existing one. Digests make the exact content explicit.</p>
+<h3>Correct push flow — laptop</h3>
+<ol>
+<li>Create repositories with Terraform; inspect their URLs.</li>
+<li>Confirm your AWS identity/account and region.</li>
+<li>Obtain an ECR login password and pass it to Docker without printing it.</li>
+<li>Tag the intended local image with the full repository path.</li>
+<li>Push it and verify its tag/digest in ECR.</li>
+<li>Repeat for the other services; use a new tag for a new immutable build.</li>
+</ol>
+<p>Windows command used in our practice, with your own account ID substituted:</p>
+<pre><code class="language-powershell">cmd /c &quot;aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com&quot;
+
+docker tag gridwatch-ingest:v2 ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/gridwatch-ingest:v2
+docker push ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com/gridwatch-ingest:v2
+</code></pre>
+<p>Replace <code>ACCOUNT_ID</code>; it is a placeholder, not a literal DNS name. The <code>cmd</code> pipeline avoided the legacy PowerShell input issue we encountered. On EC2's Linux shell, use the normal <code>aws ... | docker login ...</code> pipeline.</p>
+<p><code>--username AWS</code> is the required ECR login username, not your IAM username. The regional ECR password is temporary (12 hours); it is not “short” in character length. <code>--password-stdin</code> keeps it out of the command argument. Docker needs this registry login even though the AWS CLI already has AWS authentication.</p>
+<p>An image index may point to a platform image and an attestation entry. Seeing three ECR rows does not necessarily mean you pushed three complete application images or used triple the storage.</p></section><section id="chapter-12" data-title="12 · AWS networking: VPC, subnet and firewall"><h2>12 · AWS networking: VPC, subnet and firewall</h2>
+<p>A <strong>region</strong> is a geographic AWS area; we used Stockholm, <code>eu-north-1</code>. An <strong>availability zone</strong> is an isolated location within the region. A <strong>VPC</strong> is a virtual network. A <strong>subnet</strong> is an address range in one availability zone.</p>
+<p>A <strong>route table</strong> decides where traffic goes. An <strong>internet gateway</strong> connects eligible VPC traffic to the internet. A <strong>security group</strong> is a stateful filter attached to network interfaces; its inbound rules allow connections and return traffic is tracked.</p>
+<h3>Why we checked two AWS commands</h3>
+<p>We listed the default subnets to see their availability zones and public-IP mapping behavior. Then we inspected the applicable route table for an active <code>0.0.0.0/0</code> route to an internet gateway. A public IP alone is not enough to prove internet access. You also need routing and firewall rules, and the service must listen at a reachable address.</p>
+<h3>Inbound versus outbound</h3>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inbound TCP 22 from <code>YOUR_PUBLIC_IP/32</code></td>
+<td>Allow SSH only from your current IPv4 address</td>
+</tr>
+<tr>
+<td>Outbound IPv4 all protocols</td>
+<td>Allow downloads and calls such as package repositories/ECR</td>
+</tr>
+<tr>
+<td>No public DB/broker/API rules</td>
+<td>Keep those services behind local/private access</td>
+</tr>
+</tbody>
+</table>
+<p><code>/32</code> identifies one IPv4 address. <code>0.0.0.0/0</code> matches all IPv4 addresses. IPv6 uses 128-bit addresses; a single-address prefix is <code>/128</code>, and the all-address range is <code>::/0</code>. IPv4 and IPv6 firewall rules are separate. We did not need IPv6 for the exercise.</p>
+<p>Your <strong>laptop's public IP</strong> is the SSH source allowed by the firewall. The <strong>EC2 public IP</strong> is the destination you connect to. Switching to a phone hotspot changes the source and can cause a timeout. Stopping and starting EC2 can change the destination public IP. An ordinary OS reboot normally keeps that assigned public IP.</p>
+<p><strong>Hard-coded subnet:</strong> the current EC2 resource uses an account-specific subnet ID. It worked for this account, but is not portable. A future improvement is a controlled subnet lookup/variable with explicit VPC and zone criteria. A subnet change can replace the instance; review the plan.</p></section><section id="chapter-13" data-title="13 · IAM Role, instance profile and IMDSv2"><h2>13 · IAM Role, instance profile and IMDSv2</h2>
+<p><strong>Authentication</strong> asks who you are. <strong>Authorization</strong> asks what you may do. An IAM <strong>policy</strong> describes permissions. A <strong>role</strong> is an identity that can be assumed. A role's <strong>trust policy</strong> controls who may assume it; its permission policies control allowed actions.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The profile attaches a Role to EC2. Permissions belong to the Role, not to different profiles." viewBox="0 0 760 525"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M175.0,90 L380.0,155" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="229.9" y="103.5" width="95.2" height="18" fill="#fff" rx="4"/><text x="277.5" y="115.5" text-anchor="middle" font-size="12" fill="#43536a">what it may do</text><path d="M585.0,90 L380.0,155" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="424.7" y="103.5" width="115.6" height="18" fill="#fff" rx="4"/><text x="482.5" y="115.5" text-anchor="middle" font-size="12" fill="#43536a">who may assume it</text><path d="M380.0,225 L380.0,285" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="335.8" y="236.0" width="88.39999999999999" height="18" fill="#fff" rx="4"/><text x="380.0" y="248.0" text-anchor="middle" font-size="12" fill="#43536a">contains Role</text><path d="M380.0,355 L380.0,415" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="308.6" y="366.0" width="142.79999999999998" height="18" fill="#fff" rx="4"/><text x="380.0" y="378.0" text-anchor="middle" font-size="12" fill="#43536a">available on instance</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Permission policy</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Allow ECR read operations</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Trust policy</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Allow EC2 to assume this Role</text><rect x="230" y="155" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="182" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">IAM Role</text><text x="380.0" y="203" text-anchor="middle" font-size="12" fill="#43536a">gridwatch_role</text><rect x="230" y="285" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="380.0" y="312" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Instance profile</text><text x="380.0" y="333" text-anchor="middle" font-size="12" fill="#43536a">Attached to the EC2 instance</text><rect x="230" y="415" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="380.0" y="442" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">AWS CLI on EC2</text><text x="380.0" y="463" text-anchor="middle" font-size="12" fill="#43536a">Obtain temporary credentials via IMDS</text></svg><figcaption>The profile attaches a Role to EC2. Permissions belong to the Role, not to different profiles.</figcaption></figure>
+<p>We created <code>gridwatch_role</code>, allowed EC2 to assume it, attached <code>AmazonEC2ContainerRegistryReadOnly</code>, and attached the role to EC2 through an <strong>instance profile</strong>. An instance profile is the EC2 attachment mechanism; it is not a separate set of permissions. Different profiles containing the same role do not give that role different permissions.</p>
+<h3>Correct identity flow</h3>
+<ol>
+<li>Terraform creates the role with the EC2 trust relationship.</li>
+<li>Terraform attaches the ECR read-only permission policy.</li>
+<li>It creates an instance profile containing that role.</li>
+<li>The EC2 instance references that profile.</li>
+<li>The AWS CLI/SDK on the instance obtains role credentials through instance metadata when no higher-priority explicit credentials override them.</li>
+<li>The CLI uses these temporary credentials to request ECR authentication and read images.</li>
+</ol>
+<p><strong>IMDSv2</strong> is the session-based instance metadata access method. The client first gets an IMDS session token, then uses it to request metadata, including the role's temporary AWS credentials. The metadata token is not the same thing as the AWS access-key/session credentials. Supported AWS tools handle this automatically.</p>
+<pre><code class="language-bash">aws sts get-caller-identity
+</code></pre>
+<p>On EC2 we saw an ARN shaped like:</p>
+<pre><code class="language-text">arn:aws:sts::ACCOUNT_ID:assumed-role/gridwatch_role/INSTANCE_ID
+</code></pre>
+<p>That proved the CLI was using the assumed EC2 role rather than your laptop administrator identity. We did not run <code>aws configure</code> with permanent access keys on EC2.</p>
+<p><strong>Why safer?</strong> No permanent developer key is copied to disk; credentials expire and rotate, and permissions can be restricted. Temporary credentials can still be stolen and used while valid. This managed policy allows ECR reading broadly; it is not a custom policy limited only to our three repository ARNs. A compromised server can also misuse its own resources or change local files. Read-only ECR access does not make the entire host harmless.</p>
+<p><strong>Improvement, not a completed setting:</strong> require IMDSv2 explicitly with instance metadata options, and tighten permissions to the intended repositories where appropriate. We explained IMDSv2; the current EC2 file does not explicitly require <code>http_tokens = "required"</code>.</p></section><section id="chapter-14" data-title="14 · EC2, AMI and the startup script"><h2>14 · EC2, AMI and the startup script</h2>
+<p><strong>EC2</strong> is a virtual machine you rent. An <strong>AMI</strong> is the machine image used to create its operating system. An <strong>instance type</strong> determines CPU/memory characteristics. <strong>EBS</strong> is block storage attached to the instance. A Docker volume on the root EBS disk remains tied to that disk's lifecycle.</p>
+<p>We looked up an Amazon-owned Amazon Linux 2023 x86_64 AMI. We used <code>c7i-flex.large</code> after the account rejected <code>t3.medium</code> under its eligibility restrictions. Account plans and prices change; check your account and the current region pricing before launching. “Free-tier eligible” does not mean unlimited free runtime.</p>
+<h3>What Terraform linked together</h3>
+<ul>
+<li>The selected AMI and instance type.</li>
+<li>The SSH public key registered as an AWS key pair.</li>
+<li>The security group and selected subnet.</li>
+<li>The instance profile with the ECR role.</li>
+<li>A public IPv4 address.</li>
+<li>The <code>user-data.sh</code> startup script.</li>
+<li>An output showing the resulting public IP.</li>
+</ul>
+<h3>user_data: first-boot machine preparation</h3>
+<p>Our script installs Docker with <code>dnf</code>, enables and starts the Docker service, adds <code>ec2-user</code> to the Docker group, downloads the pinned Compose CLI plugin, makes it executable, and prints version checks. It does not automatically copy the project or start the full application stack.</p>
+<pre><code class="language-hcl">user_data                   = file(&quot;${path.module}/user-data.sh&quot;)
+user_data_replace_on_change = true
+</code></pre>
+<p>The script normally runs on first boot through cloud-init. Editing the local file does not rerun it on a running instance. With replacement enabled, a changed script can cause Terraform to replace the server. Review data/storage effects before apply.</p>
+<p>On Windows, Git line-ending conversion can turn a Bash script into a broken Linux script. We added:</p>
+<pre><code class="language-gitattributes">*.sh text eol=lf
+</code></pre>
+<p>If startup fails, inspect <code>/var/log/cloud-init-output.log</code> and use <code>sudo cloud-init status --wait</code> on the instance. A successful Terraform resource creation does not guarantee the startup script or application finished successfully. A new SSH login may be needed after Docker group membership changes. Docker-group access is effectively powerful host access; grant it only to trusted users.</p></section><section id="chapter-15" data-title="15 · SSH, SCP and tunnels: laptop versus server"><h2>15 · SSH, SCP and tunnels: laptop versus server</h2>
+<p>SSH opens an encrypted connection. SCP copies files over SSH. The <strong>private key stays on your laptop</strong>. The public key can be registered with AWS and committed if appropriate; it does not grant access without the matching private key. <code>ed25519</code> is the key algorithm, not a cloud permission policy.</p>
+<h3>Create a dedicated key — laptop PowerShell, once</h3>
+<pre><code class="language-powershell">ssh-keygen -t ed25519 -f &quot;$env:USERPROFILE\.ssh\gridwatch-ec2&quot;
+</code></pre>
+<p>The file without <code>.pub</code> is private. The <code>.pub</code> file is public. Do not overwrite an existing key by blindly repeating generation. Our registered public key lives at <code>infra/keys/gridwatch-ec2.pub</code>.</p>
+<p>Windows troubleshooting we encountered: a 32-bit PowerShell process redirected <code>System32</code>, hiding the installed OpenSSH binaries. Use a normal 64-bit terminal or the appropriate <code>Sysnative</code> path from a 32-bit process. Reopening a terminal can also refresh PATH after tool installation.</p>
+<h3>Connect — laptop PowerShell</h3>
+<pre><code class="language-powershell">ssh -i &quot;$env:USERPROFILE\.ssh\gridwatch-ec2&quot; ec2-user@EC2_PUBLIC_IP
+</code></pre>
+<p><code>-i</code> selects the private identity file. <code>ec2-user</code> is the Amazon Linux account. <code>EC2_PUBLIC_IP</code> is the current machine address from Terraform/AWS, not your laptop's public IP. If asked for a key passphrase, enter the phrase chosen during key creation. An account-password prompt often means key authentication did not succeed; do not guess an AWS console password.</p>
+<p>Verify a new SSH host key fingerprint using a trusted route before accepting it. A new/reused IP is not enough evidence by itself. A timeout usually suggests routing, source IP, security group, instance state or reachability; <code>Permission denied (publickey)</code> points to authentication instead.</p>
+<h3>Copy configuration — laptop PowerShell, repository root</h3>
+<pre><code class="language-powershell">scp -i &quot;$env:USERPROFILE\.ssh\gridwatch-ec2&quot; .\docker-compose.ec2.yml ec2-user@EC2_PUBLIC_IP:~/gridwatch/
+</code></pre>
+<p>The left file is on the laptop. The destination after <code>:</code> is on EC2. <code>~</code> means the remote user's home directory. SCP copies; it does not remove the original. The destination directory must exist. Copy the private <code>.env.ec2</code> separately and protect it with <code>chmod 600 .env.ec2</code> on EC2. Also create/copy <code>docker/postgres/init.sql</code> at the matching relative path; otherwise the fresh <code>notifier</code> database may be missing.</p>
+<h3>A tunnel — run on the laptop and keep open</h3>
+<pre><code class="language-powershell">ssh -i &quot;$env:USERPROFILE\.ssh\gridwatch-ec2&quot; -N `
+  -L 127.0.0.1:18082:127.0.0.1:8082 `
+  -L 127.0.0.1:18025:127.0.0.1:8025 `
+  ec2-user@EC2_PUBLIC_IP
+</code></pre>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The left port belongs to the laptop. The destination localhost belongs to the EC2 server." viewBox="0 0 760 420"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M325,55.0 L435,55.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="36.0" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="48.0" text-anchor="middle" font-size="12" fill="#43536a">HTTP</text><path d="M585.0,90 L585.0,165" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="540.8" y="108.5" width="88.39999999999999" height="18" fill="#fff" rx="4"/><text x="585.0" y="120.5" text-anchor="middle" font-size="12" fill="#43536a">encrypted SSH</text><path d="M435,200.0 L325,200.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="329.0" y="181.0" width="102.0" height="18" fill="#fff" rx="4"/><text x="380.0" y="193.0" text-anchor="middle" font-size="12" fill="#43536a">forward locally</text><path d="M175.0,235 L175.0,310" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="127.4" y="253.5" width="95.2" height="18" fill="#fff" rx="4"/><text x="175.0" y="265.5" text-anchor="middle" font-size="12" fill="#43536a">Docker mapping</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Laptop browser</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">http://localhost:18025</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Laptop SSH client</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Listen locally on port 18025</text><rect x="435" y="165" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">EC2 SSH server</text><text x="585.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">Public IP, TCP port 22</text><rect x="25" y="165" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">EC2 host: 127.0.0.1:8025</text><text x="175.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">Docker publishes Mailpit locally</text><rect x="25" y="310" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="175.0" y="337" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Mailpit container</text><text x="175.0" y="358" text-anchor="middle" font-size="12" fill="#43536a">Web interface on port 8025</text></svg><figcaption>The left port belongs to the laptop. The destination localhost belongs to the EC2 server.</figcaption></figure>
+<p>For each <code>-L</code>, read <strong>laptop bind address : laptop port : destination as seen by server : destination port</strong>. <code>-N</code> means no remote command or interactive shell: keep the forwarding connection only. A quiet terminal is normal. <code>Ctrl+C</code> closes it.</p>
+<p>Open <code>http://localhost:18025</code> in your laptop browser and send API requests to <code>http://localhost:18082</code>. These are laptop ports. The target <code>127.0.0.1:8025</code> and <code>127.0.0.1:8082</code> are on EC2. Security groups only need SSH port 22 for this path; the service traffic travels inside that connection.</p>
+<p>If a laptop port is occupied by a local stack, choose another local port or stop the conflicting local service. Binding the published EC2 ports to loopback is useful defense in depth: simply allowing an API port in the security group would not make that loopback-only mapping publicly reachable.</p></section><section id="chapter-16" data-title="16 · Full EC2 runbook: the correct order"><h2>16 · Full EC2 runbook: the correct order</h2>
+<p>This is the practice sequence to reuse next time. It is not an instruction to recreate the server now. <strong>Data use:</strong> package installation, Compose download and image pulls happen on EC2 over its network. Copying project files uses your laptop connection. Building/pulling locally can use substantial laptop bandwidth. AWS networking/storage may have charges even when laptop data is avoided.</p>
+<h3>Phase A — prepare on the laptop</h3>
+<ol>
+<li>Pull the intended reviewed code and use a suitable branch for changes.</li>
+<li>Keep <code>.env.ec2</code> private; generate random, different EC2 passwords, independent of <code>.env</code> and public code defaults.</li>
+<li>Set your current laptop public IP as the SSH CIDR in the ignored Terraform variable file.</li>
+<li>From <code>infra</code>, run format, validate and plan. Check new resources and any replacements.</li>
+<li>Apply only the reviewed plan; obtain the new public IP. Wait for cloud-init completion after connecting.</li>
+</ol>
+<h3>Phase B — connect and prepare EC2</h3>
+<ol>
+<li>SSH with your private key; verify the host identity.</li>
+<li>Check <code>docker --version</code>, <code>docker compose version</code>, and <code>docker ps</code> without sudo.</li>
+<li>Run <code>aws sts get-caller-identity</code>; confirm the assumed role.</li>
+<li>Create <code>~/gridwatch/docker/postgres</code>.</li>
+<li>Copy Compose, the private environment file and the init SQL into matching locations. Do not copy your laptop AWS keys.</li>
+<li>Restrict the environment file's permissions.</li>
+</ol>
+<h3>Phase C — authenticate, pull and start on EC2</h3>
+<pre><code class="language-bash">cd ~/gridwatch
+chmod 600 .env.ec2
+
+aws ecr get-login-password --region eu-north-1 | \
+  docker login --username AWS --password-stdin ACCOUNT_ID.dkr.ecr.eu-north-1.amazonaws.com
+
+docker compose --env-file .env.ec2 -f docker-compose.ec2.yml config --quiet
+
+docker compose --env-file .env.ec2 -f docker-compose.ec2.yml \
+  pull db kafka rabbitmq mailpit alert ingest notifier
+
+docker compose --env-file .env.ec2 -f docker-compose.ec2.yml \
+  up -d --no-build --pull never db kafka rabbitmq mailpit alert ingest notifier
+
+docker compose --env-file .env.ec2 -f docker-compose.ec2.yml ps -a
+</code></pre>
+<p>Replace <code>ACCOUNT_ID</code> before use. The pull command downloads on EC2. The final <code>up</code> refuses to pull unexpectedly and does not build the optional simulator. Core services are named explicitly; monitoring and simulator profiles are separate. If monitoring is enabled later, review its passwords and public bindings—the current optional Prometheus/Grafana mappings are not loopback-only.</p>
+<h3>Phase D — prove it works</h3>
+<ol>
+<li>Check dependencies are healthy and application logs show normal startup.</li>
+<li>Inspect the actual restart policies; they should be <code>unless-stopped</code> for all seven core services.</li>
+<li>Reboot with <code>sudo reboot</code>; reconnect after boot. Do not run <code>up</code> before checking <code>ps -a</code>: we want proof of automatic recovery.</li>
+<li>Open the SSH tunnel from the laptop.</li>
+<li>Send a high-value reading; verify the accepted response and a fresh email. Check the timestamp/content, not an old inbox item.</li>
+<li>Inspect stored reading/work-order/notification data when deeper proof is needed.</li>
+</ol>
+<pre><code class="language-bash">docker inspect $(docker compose --env-file .env.ec2 -f docker-compose.ec2.yml ps -q) \
+  --format '{{.Name}}: {{.HostConfig.RestartPolicy.Name}}'
+</code></pre>
+<h3>A reading to send — laptop Postman</h3>
+<p>Use HTTP Basic authentication with the ingest username configured in the app and the EC2 ingest password from your private environment file. Set <code>Content-Type: application/json</code>. Use a fresh timestamp.</p>
+<pre><code class="language-json">{
+  &quot;substationId&quot;: &quot;DEV-01&quot;,
+  &quot;sensorType&quot;: &quot;TEMPERATURE&quot;,
+  &quot;value&quot;: 95.5,
+  &quot;measuredAt&quot;: &quot;2026-12-27T12:00:00Z&quot;
+}
+</code></pre>
+<p>Send it to <code>POST http://localhost:18082/api/readings</code> while the tunnel is open. The temperature should cross the configured limit. A <code>202</code> response alone is not the complete test; inspect the new Mailpit email.</p>
+<h3>Phase E — finish the session deliberately</h3>
+<ul>
+<li><strong>Short pause:</strong> stop the instance if appropriate. Compute charging changes, but disk and other retained resources can still cost money. A later start can give it a new public IP.</li>
+<li><strong>Disposable test server:</strong> review and delete the instance. In our setup the Docker data was on the root disk, which was deleted with the instance.</li>
+<li><strong>Keep images:</strong> do not run a plain destroy across this shared Terraform configuration unless you intend to remove the other managed resources too.</li>
+</ul>
+<p>One-off cleanup command used in our session — laptop, inside <code>infra</code>:</p>
+<pre><code class="language-powershell">terraform destroy &quot;-target=aws_instance.gridwatch&quot;
+</code></pre>
+<p>Review that the plan deletes only the intended machine. Targeting is an exceptional partial operation, not a general team lifecycle design. Separate long-lived image/storage infrastructure from disposable compute in a future layout.</p>
+<p>If it says “0 destroyed” unexpectedly, check the directory, workspace and state list before trusting the result. We first ran a command that did not find the resource in its active state context; AWS still showed it running. From the correct <code>infra</code> directory, the resource appeared in state and was then destroyed. Do not import/recreate blindly to fix an unexplained state mismatch.</p>
+<p>After an intentional delete, a later normal plan can propose creating the machine again because the resource remains in configuration. A plan is inspection; an apply would recreate it.</p></section><section id="chapter-17" data-title="17 · Secrets, Git, pull requests and CI"><h2>17 · Secrets, Git, pull requests and CI</h2>
+<h3>What should be committed?</h3>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Keep private / out of Git</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terraform <code>.tf</code> configuration</td>
+<td><code>.env</code>, <code>.env.ec2</code></td>
+</tr>
+<tr>
+<td><code>.terraform.lock.hcl</code></td>
+<td><code>*.tfstate</code>, <code>*.tfstate.*</code>, saved plans</td>
+</tr>
+<tr>
+<td>Dockerfiles and Compose references to variables</td>
+<td>Private SSH key</td>
+</tr>
+<tr>
+<td>Helm templates and example placeholders</td>
+<td>Real Kubernetes Secret files</td>
+</tr>
+<tr>
+<td>Public SSH key, if intended</td>
+<td>Backups containing data/credentials</td>
+</tr>
+<tr>
+<td><code>.gitattributes</code> and <code>.gitignore</code></td>
+<td>Local <code>*.tfvars</code> values used in this exercise</td>
+</tr>
+</tbody>
+</table>
+<p>An IP address is not a password; we kept the personal SSH source value in an ignored variable file to keep account/user-specific settings out of a public template. A <code>.tfvars</code> extension is not automatically secret, but the project's local file is private by convention.</p>
+<p><strong>Ignored does not mean untracked.</strong> If a file was already staged/tracked, adding its pattern to <code>.gitignore</code> does not remove it from the index. <code>git restore --staged -- PATH</code> unstages it. <code>git rm --cached -- PATH</code> removes tracking while keeping the local file; review staged changes before using it. Neither erases earlier committed history. Publicly exposed real credentials must be revoked/rotated, even if the latest commit deletes them.</p>
+<h3>Correct contribution flow</h3>
+<ol>
+<li>Start from an up-to-date <code>main</code>; create a focused feature branch.</li>
+<li>Make changes and verify locally at the appropriate layer.</li>
+<li>Inspect <code>git diff</code> and <code>git status</code>; add exact intended paths.</li>
+<li>If you edit after <code>git add</code>, add those changes again. The index is a snapshot, not an automatically updating pointer.</li>
+<li>Inspect the staged diff and check it for whitespace/errors and secrets.</li>
+<li>Commit with the team's message format; push; open a pull request.</li>
+<li>Use a descriptive title such as <code>feat(infra): deploy gridwatch on ec2</code>.</li>
+<li>Wait for required CI and review, merge, switch to main and pull.</li>
+</ol>
+<pre><code class="language-powershell">git status --short
+git diff --stat
+git diff --cached --stat
+git diff --cached --check
+git ls-files -- '*.tfvars' '*.tfstate' '*.tfstate.*' '.env.ec2'
+</code></pre>
+<p>The last command should return no tracked files for those private patterns in this project. It is a useful check, not a complete secret scanner. Passwords can still exist in normal YAML/code files.</p>
+<p><strong>CI in the checked repository:</strong> GitHub Actions runs Maven verification for ingest, alert, notifier and the simulator, then builds each Docker image. That workflow does not currently push ECR images or deploy EC2. A green build does not prove Terraform, Helm, reboot recovery or email delivery; we checked those separately.</p>
+<p>For infrastructure and delivery, CI can later add Terraform validation, chart linting/rendering and secret scanning. Separate those proposed improvements from what the present pipeline actually does.</p></section><section id="chapter-18" data-title="18 · Tests, metrics and troubleshooting"><h2>18 · Tests, metrics and troubleshooting</h2>
+<h3>Test from small to complete</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What you learn</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit</td>
+<td>One rule works in isolation</td>
+<td>Temperature above limit creates the intended decision</td>
+</tr>
+<tr>
+<td>Integration</td>
+<td>Real components agree</td>
+<td>Consumer with real PostgreSQL and broker via Testcontainers</td>
+</tr>
+<tr>
+<td>Container smoke</td>
+<td>Images boot and connect</td>
+<td>Compose health/log checks</td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td>Whole business path works</td>
+<td>POST reading → work order → new email</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Failure handling works</td>
+<td>Reboot EC2; verify auto-start and new email</td>
+</tr>
+<tr>
+<td>Restore</td>
+<td>Backups are usable</td>
+<td>Restore isolated DBs and verify rows/access</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Logs</strong> describe individual events/errors. <strong>Metrics</strong> are numeric measurements over time. <strong>Micrometer</strong> exposes application measurements; <strong>Prometheus</strong> scrapes/stores them; <strong>Grafana</strong> queries and visualizes them. A graph is not proof every message was processed, and a “started” log is not proof an email arrived.</p>
+<h3>Troubleshoot in the order the request travels</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check first</th>
+<th>Then check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH timeout</td>
+<td>Current EC2 state/IP and laptop source IP</td>
+<td>SG TCP 22, route, subnet, OS service</td>
+</tr>
+<tr>
+<td>SSH public-key failure</td>
+<td>Correct Linux username and private key</td>
+<td>Registered key and file permissions</td>
+</tr>
+<tr>
+<td>ECR no basic auth credentials</td>
+<td>Docker login to correct registry</td>
+<td>Region, identity, token expiry and Docker user</td>
+</tr>
+<tr>
+<td>ECR repository not found</td>
+<td>Account, region and repository spelling</td>
+<td>IAM permissions and repository existence</td>
+</tr>
+<tr>
+<td>App cannot reach Kafka</td>
+<td>Correct network-specific service address</td>
+<td>Advertised listeners and broker health</td>
+</tr>
+<tr>
+<td>Missing notifier database</td>
+<td>Fresh init SQL copied/mounted correctly</td>
+<td>Existing DB directory means init scripts may not rerun</td>
+</tr>
+<tr>
+<td>Password change broke apps</td>
+<td>Stored DB/broker password versus new client password</td>
+<td>Coordinated rotation or deliberate disposable reset</td>
+</tr>
+<tr>
+<td>Kafka lag rises</td>
+<td>Alert consumer connection and processing logs</td>
+<td>DB errors, retries and DLT</td>
+</tr>
+<tr>
+<td>Work order exists, no email</td>
+<td>Publication and exchange binding</td>
+<td>Queue status, notifier logs and SMTP</td>
+</tr>
+<tr>
+<td>Pod pending</td>
+<td>Events and scheduling constraints</td>
+<td>Capacity, PVC binding and storage provisioner</td>
+</tr>
+<tr>
+<td>Pod crash loop</td>
+<td>Current and previous container logs</td>
+<td>Env, dependencies, probes and application error</td>
+</tr>
+<tr>
+<td>Helm release failed</td>
+<td>Error text and live resources</td>
+<td>Field ownership, strategy, storage and credentials</td>
+</tr>
+<tr>
+<td>Containers off after reboot</td>
+<td>Docker service enabled and actual restart policies</td>
+<td>App reconnection/startup logs</td>
+</tr>
+<tr>
+<td>Terraform No changes on destroy, EC2 still running</td>
+<td>Working directory, workspace and state</td>
+<td>AWS account/region and exact instance ID</td>
+</tr>
+<tr>
+<td>Terraform output shows old IP</td>
+<td>Refreshed plan</td>
+<td>Apply only if reviewed changes are intended</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>kubectl logs POD_NAME --previous</code> for the preceding crashed container instance. Use <code>describe</code>/events for scheduling/image/mount problems; application logs cannot explain a process that never started.</p>
+<p><strong>Three strong habits:</strong> identify which machine a command runs on; identify which layer failed; prove the actual business result after infrastructure looks healthy.</p></section><section id="chapter-19" data-title="19 · Interview answers and practice checkpoints"><h2>19 · Interview answers and practice checkpoints</h2>
+<details><summary>Why Kafka and RabbitMQ in GridWatch?</summary><p>Kafka retains sensor readings as a stream that consumers can replay. RabbitMQ routes work-order notifications to queues and tracks delivery acknowledgements. This project uses both to practise their different patterns; it is not a requirement for every architecture.</p></details>
+
+<details><summary>Why can duplicate messages happen?</summary><p>A process can complete an action and crash before acknowledging or committing its reading position. Delivery is retried. Stable business IDs, database constraints and idempotent processing reduce duplicate effects.</p></details>
+
+<details><summary>Why does the tunnel work if only port 22 is open?</summary><p>API and Mailpit traffic travels inside the encrypted SSH connection on port 22. The SSH server forwards it to the EC2 host's local service ports.</p></details>
+
+<details><summary>Why is an EC2 Role safer than copying an access key?</summary><p>The Role supplies temporary, automatically refreshed credentials and avoids storing a permanent developer key. Our instance Role allows ECR reading, not ECR push or EC2 creation. Stolen temporary credentials are still useful while valid, so least privilege and host security remain important.</p></details>
+
+<details><summary>What happens if SSH allows 0.0.0.0/0?</summary><p>Any IPv4 source can attempt a connection. Authentication still applies, but scans and login attempts can reach the service. We restrict the source to our own address and use keys. AWS Systems Manager Session Manager is another option when configured with the required agent, IAM permissions and network access; it does not require opening inbound SSH.</p></details>
+
+<details><summary>What is Terraform state for?</summary><p>It links configuration addresses to actual infrastructure IDs and stores attributes needed to manage them. It can contain sensitive information, so protect it and share it through a suitable backend with locking rather than independent personal copies.</p></details>
+
+<details><summary>Why is a Bound PVC not proof that my database is safe?</summary><p>Bound means a claim has storage. The database Pod must actually mount it and store its real data directory there. You still need backups and a restore test. Local node loss or a destructive reclaim policy can remove the storage.</p></details>
+
+<details><summary>What did our reboot test prove?</summary><p>For that machine and configuration, all seven core containers restarted without manually running Compose, and a fresh reading produced an email. It did not prove multi-server high availability or that all possible crash windows are handled.</p></details>
+
+<h3>Practise in this order</h3>
+<ol>
+<li>Draw the reading-to-email path from memory and label the two databases.</li>
+<li>Explain partitions versus consumer groups using three partitions and two readers.</li>
+<li>Explain an exchange, binding, queue, ack and DLQ with one work order.</li>
+<li>Point to a container volume and explain what disappears if it is deleted.</li>
+<li>Trace a Kubernetes Service selector to the Pods it targets.</li>
+<li>Render a Helm chart and find the image, password reference and storage mount.</li>
+<li>Read a Terraform plan and explain every create/change/delete/replacement.</li>
+<li>Explain how EC2 gets credentials and why the profile is needed.</li>
+<li>Label each address/port in the SSH tunnel as laptop or server.</li>
+<li>Demonstrate a restore and an end-to-end recovery test in disposable environments.</li>
+</ol></section><section id="chapter-20" data-title="20 · What is complete, what comes next, and sources"><h2>20 · What is complete, what comes next, and sources</h2>
+<h3>Completed during this practice</h3>
+<ul>
+<li>Sensor reading → Kafka → alert → PostgreSQL → RabbitMQ → notifier → Mailpit.</li>
+<li>Local Docker Compose workflow and container networking.</li>
+<li>kind/Kubernetes workloads and Helm deployment practice.</li>
+<li>Tested backup/restore and migration of the local PostgreSQL deployment onto a PVC.</li>
+<li>Terraform basics, S3 exercise, ECR repositories and image publishing.</li>
+<li>EC2, SSH key, restricted SSH firewall, instance profile and ECR read-only Role.</li>
+<li>Docker/Compose installation at first boot, remote stack, SSH tunnels and reboot recovery test.</li>
+<li>New private EC2 password values prepared, feature PR merged, local main clean/up to date, disposable EC2 deleted.</li>
+</ul>
+<h3>Improvements to do deliberately later</h3>
+<ul>
+<li>Recreate EC2 with fresh storage and deploy using the new private passwords; this fresh-password deployment has not yet been proved by the deleted machine's old tests.</li>
+<li>Separate long-lived resources/state from short-lived compute; add a properly protected remote backend and locking.</li>
+<li>Remove the hard-coded subnet and review the AMI update/replacement strategy.</li>
+<li>Require IMDSv2 explicitly; narrow IAM permissions where useful.</li>
+<li>Add production-grade database/broker storage, backups, resource limits and readiness/recovery design.</li>
+<li>Improve publication reliability with an outbox and strengthen idempotency across external side effects.</li>
+<li>Review optional monitoring exposure, protect secrets, and update stale project documentation.</li>
+<li>Treat TLS, real mail delivery, public APIs, HA and a managed Kubernetes deployment as separate future work.</li>
+</ul>
+<h3>Repository evidence used</h3>
+<p>Read from the checked local repository: <code>README.md</code>; <code>docs/kafka-basics.md</code>; <code>docs/rabbitmq-basics.md</code>; <code>docs/messaging-flow.md</code>; <code>docs/kubernetes-cheatsheet.md</code>; <code>helm/README.md</code>; Helm PostgreSQL and alert templates and values; <code>infra/main.tf</code>, <code>ec2.tf</code> and <code>ecr.tf</code>; <code>docker-compose.ec2.yml</code>; the Kafka topic declarations; <code>ReadingService</code>, <code>WorkOrderPublisher</code>, <code>NotificationService</code>, RabbitMQ configuration; and <code>.github/workflows/ci.yml</code>. Password values and private keys are deliberately absent.</p>
+<p>Some older notes are stale: the Helm README still warns that PostgreSQL has no persistent mount, while the actual chart now has one. Older messaging notes describe a created routing key, while the current publisher derives <code>open</code> from its enum. This guide uses the checked code and our observed session results and labels follow-up ideas separately.</p>
+<h3>Official references for further learning</h3>
+<p>The explanations and diagrams are original teaching material based on GridWatch. These are the official references checked for the underlying behavior. Each link is a next reading, not a substitute for the chapter.</p>
+<table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Official reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kafka streams, topics and consumers</td>
+<td><a href="https://kafka.apache.org/41/getting-started/introduction/">Apache Kafka introduction</a></td>
+</tr>
+<tr>
+<td>RabbitMQ work queues and acknowledgements</td>
+<td><a href="https://www.rabbitmq.com/tutorials/tutorial-two-spring-amqp">RabbitMQ Spring AMQP work-queue tutorial</a></td>
+</tr>
+<tr>
+<td>Compose dependencies</td>
+<td><a href="https://docs.docker.com/compose/how-tos/startup-order/">Docker startup order</a></td>
+</tr>
+<tr>
+<td>Restart policy behavior</td>
+<td><a href="https://docs.docker.com/engine/containers/start-containers-automatically/">Docker automatic restart</a></td>
+</tr>
+<tr>
+<td>Pods</td>
+<td><a href="https://kubernetes.io/docs/concepts/workloads/pods/">Kubernetes Pods</a></td>
+</tr>
+<tr>
+<td>Deployments</td>
+<td><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></td>
+</tr>
+<tr>
+<td>Services</td>
+<td><a href="https://kubernetes.io/docs/concepts/services-networking/service/">Kubernetes Services</a></td>
+</tr>
+<tr>
+<td>Storage</td>
+<td><a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/">Kubernetes Persistent Volumes</a></td>
+</tr>
+<tr>
+<td>Helm templates</td>
+<td><a href="https://helm.sh/docs/chart_template_guide/getting_started/">Helm template guide</a></td>
+</tr>
+<tr>
+<td>Terraform workflow</td>
+<td><a href="https://developer.hashicorp.com/terraform/intro/core-workflow">HashiCorp core workflow</a></td>
+</tr>
+<tr>
+<td>Remote S3 state and lockfiles</td>
+<td><a href="https://developer.hashicorp.com/terraform/language/backend/s3">HashiCorp S3 backend</a></td>
+</tr>
+<tr>
+<td>EC2 role attachment</td>
+<td><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html">AWS IAM Roles for EC2</a></td>
+</tr>
+<tr>
+<td>IMDSv2</td>
+<td><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html">AWS instance metadata</a></td>
+</tr>
+<tr>
+<td>ECR login</td>
+<td><a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry_auth.html">AWS private registry authentication</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Final working habit:</strong> before a command, say what it changes, where it runs, what data it could affect, and what result would prove success.</p></section><p class="footer">Prepared for Hossein · GridWatch practice · 27 December 2026<br>Offline document. No external fonts, scripts, image downloads or secret values.</p></main><script>
+const sections=[...document.querySelectorAll('main section')];
+document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();sections.forEach(s=>s.classList.toggle('hidden',!s.textContent.toLowerCase().includes(q)));});
+document.querySelector('#answers').addEventListener('click',()=>{let open=[...document.querySelectorAll('details')].some(d=>!d.open);document.querySelectorAll('details').forEach(d=>d.open=open);});
+document.querySelector('#print').addEventListener('click',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print();});
+window.addEventListener('scroll',()=>{let n=document.documentElement;document.querySelector('.meter').style.width=((n.clientWidth<720?0:n.clientWidth<1000?220:278)+(n.scrollTop/(n.scrollHeight-n.clientHeight))*(n.clientWidth-(n.clientWidth<720?0:n.clientWidth<1000?220:278)))+'px';});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}}),{rootMargin:'-10% 0px -70% 0px'});sections.forEach(s=>obs.observe(s));
+</script></body></html>
