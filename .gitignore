@@ -17,3 +17,5 @@ k8s/secrets.yaml
 .terraform/
 *.tfstate
 *.tfstate.*
+.env.ec2
+*.tfvars
