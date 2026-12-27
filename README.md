@@ -167,6 +167,8 @@ gridwatch/
 - [RabbitMQ cheat sheet](docs/rabbitmq-cheatsheet.md)
 - [Testing cheat sheet](docs/testing-cheatsheet.md)
 - [Monitoring cheat sheet](docs/monitoring-cheatsheet.md)
+- [Kubernetes + Helm cheat sheet](docs/kubernetes-cheatsheet.md)
+- [Deployment tutorial: Kubernetes, Helm, Terraform and AWS](docs/deployment-tutorial.md)
 - [Week 0: setup and project structure](docs/weeks/week-00-setup.md)
 - [Week 1: REST services](docs/weeks/week-01-rest-services.md)
 - [Week 2: Kafka](docs/weeks/week-02-kafka.md)

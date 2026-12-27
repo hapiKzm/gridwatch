@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>IAM role: how the machine gets into ECR without a stored key</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="350" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">IAM role: how the machine gets into ECR without a stored key</text>
+<rect x="40" y="100" width="190" height="90" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="135.0" y="133.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">EC2 machine</text>
+<text x="135.0" y="152.0" font-size="12.5" fill="#222" text-anchor="middle">runs: aws ecr</text>
+<text x="135.0" y="169.0" font-size="12.5" fill="#222" text-anchor="middle">get-login-password</text>
+<circle cx="40" cy="100" r="13" fill="#1f3f66"/>
+<text x="40" y="105" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="385" y="100" width="190" height="90" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="480.0" y="133.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Metadata service</text>
+<text x="480.0" y="152.0" font-size="12.5" fill="#222" text-anchor="middle">169.254.169.254</text>
+<text x="480.0" y="169.0" font-size="12.5" fill="#222" text-anchor="middle">(IMDSv2)</text>
+<circle cx="385" cy="100" r="13" fill="#1f3f66"/>
+<text x="385" y="105" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="740" y="100" width="180" height="90" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="830.0" y="141.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">IAM role</text>
+<text x="830.0" y="160.5" font-size="12.5" fill="#222" text-anchor="middle">gridwatch_role</text>
+<circle cx="740" cy="100" r="13" fill="#1f3f66"/>
+<text x="740" y="105" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<path d="M230 130 L383 130" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="306" y="122" font-size="12.5" fill="#333" text-anchor="middle">give me keys</text>
+<path d="M383 165 L232 165" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="306" y="183" font-size="12.5" fill="#333" text-anchor="middle">temporary keys</text>
+<path d="M738 145 L577 145" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="657" y="137" font-size="12.5" fill="#333" text-anchor="middle">keys AWS renews</text>
+<rect x="40" y="250" width="190" height="70" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="135.0" y="281.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">ECR</text>
+<text x="135.0" y="300.5" font-size="12.5" fill="#222" text-anchor="middle">checks the role&#x27;s rights</text>
+<circle cx="40" cy="250" r="13" fill="#1f3f66"/>
+<text x="40" y="255" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<path d="M135 190 L135 248" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="145" y="224" font-size="12.5" fill="#333" text-anchor="start">temporary keys</text>
+<text x="300" y="262" font-size="14" font-weight="bold" fill="#38761d" text-anchor="start">Read an image: allowed</text>
+<text x="300" y="286" font-size="14" font-weight="bold" fill="#cc0000" text-anchor="start">Push an image: denied</text>
+<text x="300" y="310" font-size="14" font-weight="bold" fill="#cc0000" text-anchor="start">Create a machine: denied</text>
+</svg>

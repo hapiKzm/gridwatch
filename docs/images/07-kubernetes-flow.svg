@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>Kubernetes: what happens after you ask for 2 alert pods</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="480" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">Kubernetes: what happens after you ask for 2 alert pods</text>
+<rect x="30" y="75" width="170" height="80" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="115.0" y="103.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Your YAML</text>
+<text x="115.0" y="122.0" font-size="12.5" fill="#222" text-anchor="middle">replicas: 2</text>
+<text x="115.0" y="139.0" font-size="12.5" fill="#222" text-anchor="middle">= desired state</text>
+<circle cx="30" cy="75" r="13" fill="#1f3f66"/>
+<text x="30" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="270" y="75" width="170" height="80" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="355.0" y="111.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">API server</text>
+<text x="355.0" y="130.5" font-size="12.5" fill="#222" text-anchor="middle">saves what you want</text>
+<circle cx="270" cy="75" r="13" fill="#1f3f66"/>
+<text x="270" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="510" y="75" width="190" height="80" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="605.0" y="103.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Deployment</text>
+<text x="605.0" y="122.0" font-size="12.5" fill="#222" text-anchor="middle">compares wanted</text>
+<text x="605.0" y="139.0" font-size="12.5" fill="#222" text-anchor="middle">with actual</text>
+<circle cx="510" cy="75" r="13" fill="#1f3f66"/>
+<text x="510" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="770" y="75" width="160" height="80" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="850.0" y="111.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Scheduler</text>
+<text x="850.0" y="130.5" font-size="12.5" fill="#222" text-anchor="middle">chooses a node</text>
+<circle cx="770" cy="75" r="13" fill="#1f3f66"/>
+<text x="770" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<path d="M200 115 L268 115" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="234" y="107" font-size="12.5" fill="#333" text-anchor="middle">apply</text>
+<path d="M440 115 L508 115" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M700 115 L768 115" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="270" y="215" width="660" height="240" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="286" y="239" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">Node: starts the containers</text>
+<circle cx="270" cy="215" r="13" fill="#1f3f66"/>
+<text x="270" y="220" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<rect x="560" y="255" width="340" height="75" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="730.0" y="289.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Pod alert #1</text>
+<text x="730.0" y="308.0" font-size="12.5" fill="#222" text-anchor="middle">init container waits for Postgres, then app starts</text>
+<rect x="560" y="360" width="340" height="75" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="730.0" y="394.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Pod alert #2</text>
+<text x="730.0" y="413.0" font-size="12.5" fill="#222" text-anchor="middle">same image, same settings</text>
+<rect x="300" y="307" width="180" height="80" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="390.0" y="335.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Service alert</text>
+<text x="390.0" y="354.0" font-size="12.5" fill="#222" text-anchor="middle">fixed name alert:8081</text>
+<text x="390.0" y="371.0" font-size="12.5" fill="#222" text-anchor="middle">shares the traffic</text>
+<circle cx="300" cy="307" r="13" fill="#1f3f66"/>
+<text x="300" y="312" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<path d="M850 155 L850 253" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M480 335 L520 335 L520 292 L558 292" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M480 360 L520 360 L520 397 L558 397" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="307" width="150" height="80" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="115.0" y="343.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Another pod</text>
+<text x="115.0" y="362.5" font-size="12.5" fill="#222" text-anchor="middle">calls alert:8081</text>
+<path d="M190 347 L298 347" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="40" y="440" font-size="13" fill="#222" text-anchor="start">A pod dies? Step 3 sees 1 of 2</text>
+<text x="40" y="458" font-size="13" fill="#222" text-anchor="start">and makes a new one.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>One safe EC2 session, from start to finish</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="330" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">One safe EC2 session, from start to finish</text>
+<rect x="40" y="75" width="145" height="85" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="112.5" y="105.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">apply</text>
+<text x="112.5" y="124.5" font-size="12.5" fill="#222" text-anchor="middle">machine starts</text>
+<text x="112.5" y="141.5" font-size="12.5" fill="#222" text-anchor="middle">costs start</text>
+<circle cx="40" cy="75" r="13" fill="#1f3f66"/>
+<text x="40" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="225" y="75" width="145" height="85" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="297.5" y="105.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">wait</text>
+<text x="297.5" y="124.5" font-size="12.5" fill="#222" text-anchor="middle">user_data installs</text>
+<text x="297.5" y="141.5" font-size="12.5" fill="#222" text-anchor="middle">Docker</text>
+<circle cx="225" cy="75" r="13" fill="#1f3f66"/>
+<text x="225" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<path d="M185 117 L223 117" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="410" y="75" width="145" height="85" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="482.5" y="105.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">copy files</text>
+<text x="482.5" y="124.5" font-size="12.5" fill="#222" text-anchor="middle">Compose, .env.ec2,</text>
+<text x="482.5" y="141.5" font-size="12.5" fill="#222" text-anchor="middle">docker/postgres</text>
+<circle cx="410" cy="75" r="13" fill="#1f3f66"/>
+<text x="410" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<path d="M370 117 L408 117" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="595" y="75" width="145" height="85" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="667.5" y="114.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">ECR login</text>
+<text x="667.5" y="133.0" font-size="12.5" fill="#222" text-anchor="middle">with the role</text>
+<circle cx="595" cy="75" r="13" fill="#1f3f66"/>
+<text x="595" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<path d="M555 117 L593 117" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="780" y="75" width="145" height="85" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="852.5" y="114.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">compose up</text>
+<text x="852.5" y="133.0" font-size="12.5" fill="#222" text-anchor="middle">7 containers</text>
+<circle cx="780" cy="75" r="13" fill="#1f3f66"/>
+<text x="780" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<path d="M740 117 L778 117" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="780" y="205" width="145" height="85" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="852.5" y="235.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">test</text>
+<text x="852.5" y="254.5" font-size="12.5" fill="#222" text-anchor="middle">tunnel, send reading,</text>
+<text x="852.5" y="271.5" font-size="12.5" fill="#222" text-anchor="middle">see the email</text>
+<circle cx="780" cy="205" r="13" fill="#1f3f66"/>
+<text x="780" y="210" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<rect x="595" y="205" width="145" height="85" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="667.5" y="235.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">plan</text>
+<text x="667.5" y="254.5" font-size="12.5" fill="#222" text-anchor="middle">check</text>
+<text x="667.5" y="271.5" font-size="12.5" fill="#222" text-anchor="middle">1 to destroy</text>
+<circle cx="595" cy="205" r="13" fill="#1f3f66"/>
+<text x="595" y="210" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<path d="M780 247 L742 247" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="410" y="205" width="145" height="85" rx="9" fill="#f4cccc" stroke="#cc0000" stroke-width="1.5"/>
+<text x="482.5" y="235.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">destroy</text>
+<text x="482.5" y="254.5" font-size="12.5" fill="#222" text-anchor="middle">machine and disk</text>
+<text x="482.5" y="271.5" font-size="12.5" fill="#222" text-anchor="middle">are gone</text>
+<circle cx="410" cy="205" r="13" fill="#1f3f66"/>
+<text x="410" y="210" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+<path d="M595 247 L557 247" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M852 160 L852 203" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="40" y="240" font-size="14" fill="#222" text-anchor="start">Credits are used from</text>
+<text x="40" y="260" font-size="14" fill="#222" text-anchor="start">step 1 until step 8.</text>
+</svg>

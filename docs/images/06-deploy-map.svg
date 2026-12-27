@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>From code to a running system: two roads</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="470" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">From code to a running system: two roads</text>
+<rect x="30" y="170" width="130" height="80" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="95.0" y="206.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Your code</text>
+<text x="95.0" y="225.5" font-size="12.5" fill="#222" text-anchor="middle">Java + Dockerfile</text>
+<circle cx="30" cy="170" r="13" fill="#1f3f66"/>
+<text x="30" y="175" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="210" y="170" width="140" height="80" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="280.0" y="206.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Tests</text>
+<text x="280.0" y="225.5" font-size="12.5" fill="#222" text-anchor="middle">mvnw verify</text>
+<circle cx="210" cy="170" r="13" fill="#1f3f66"/>
+<text x="210" y="175" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="400" y="170" width="140" height="80" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="470.0" y="206.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Docker image</text>
+<text x="470.0" y="225.5" font-size="12.5" fill="#222" text-anchor="middle">gridwatch-alert:v3</text>
+<circle cx="400" cy="170" r="13" fill="#1f3f66"/>
+<text x="400" y="175" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<path d="M160 210 L208 210" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M350 210 L398 210" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="600" y="60" width="340" height="155" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="616" y="84" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">Road A: Kubernetes on your laptop</text>
+<rect x="620" y="105" width="140" height="85" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="690.0" y="135.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">kind load</text>
+<text x="690.0" y="154.5" font-size="12.5" fill="#222" text-anchor="middle">copy image into</text>
+<text x="690.0" y="171.5" font-size="12.5" fill="#222" text-anchor="middle">the cluster</text>
+<circle cx="620" cy="105" r="13" fill="#1f3f66"/>
+<text x="620" y="110" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<rect x="800" y="105" width="120" height="85" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="860.0" y="144.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Helm</text>
+<text x="860.0" y="163.0" font-size="12.5" fill="#222" text-anchor="middle">starts pods</text>
+<circle cx="800" cy="105" r="13" fill="#1f3f66"/>
+<text x="800" y="110" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<path d="M760 147 L798 147" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="600" y="245" width="340" height="155" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="616" y="269" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">Road B: AWS</text>
+<rect x="620" y="290" width="140" height="85" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="690.0" y="320.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">ECR</text>
+<text x="690.0" y="339.5" font-size="12.5" fill="#222" text-anchor="middle">image store</text>
+<text x="690.0" y="356.5" font-size="12.5" fill="#222" text-anchor="middle">in AWS</text>
+<circle cx="620" cy="290" r="13" fill="#1f3f66"/>
+<text x="620" y="295" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<rect x="800" y="290" width="120" height="85" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="860.0" y="320.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">EC2</text>
+<text x="860.0" y="339.5" font-size="12.5" fill="#222" text-anchor="middle">Compose starts</text>
+<text x="860.0" y="356.5" font-size="12.5" fill="#222" text-anchor="middle">containers</text>
+<circle cx="800" cy="290" r="13" fill="#1f3f66"/>
+<text x="800" y="295" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<path d="M760 332 L798 332" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="779" y="322" font-size="12.5" fill="#333" text-anchor="middle">pull</text>
+<path d="M540 195 L570 195 L570 147 L618 147" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M540 225 L570 225 L570 332 L618 332" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="562" y="300" font-size="12.5" fill="#333" text-anchor="end">push</text>
+<rect x="800" y="415" width="120" height="40" rx="9" fill="#f2f2f2" stroke="#888888" stroke-width="1.5"/>
+<text x="860.0" y="440.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Terraform</text>
+<path d="M860 415 L860 377" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="785" y="440" font-size="13" fill="#222" text-anchor="end">creates the ECR repositories and the EC2 machine</text>
+</svg>
