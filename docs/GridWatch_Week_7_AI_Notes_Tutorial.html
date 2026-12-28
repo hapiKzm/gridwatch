@@ -1,0 +1,941 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GridWatch Week 7 — Optional AI Notes</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#f2f5fa;color:#26354b;font:16px/1.72 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#1b58a6}aside{position:fixed;inset:0 auto 0 0;width:278px;padding:24px 18px;background:#10263e;color:white;overflow:auto}aside h2{color:#fff;font-size:23px;margin:0}aside p{font-size:12px;color:#b8c9dd}aside a{display:block;color:#dbe7f6;text-decoration:none;padding:7px 8px;font-size:12px;border-radius:6px;line-height:1.4}aside a:hover,aside a.active{background:#23415f;color:#fff}aside b{display:inline-block;width:25px;color:#77d4c6}main{max-width:1220px;margin-left:278px;padding:36px 45px 90px}.hero{background:#10263e;color:white;padding:48px;border-radius:20px;margin-bottom:28px}.hero h1{font-size:43px;line-height:1.15;letter-spacing:-1.5px;margin:10px 0 20px}.hero p{color:#d5e0ed;max-width:650px}.eyebrow{font-size:12px;letter-spacing:2px;color:#80dece}.tags{display:flex;flex-wrap:wrap;gap:7px}.tags span{font-size:11px;padding:4px 10px;background:#25425e;border-radius:20px}.tools{display:flex;gap:8px;margin:20px 0}input{width:100%;padding:11px;border:1px solid #c8d4e4;border-radius:8px;font:inherit}button{background:#1b58a6;color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;white-space:nowrap}section{background:white;border:1px solid #dfe6ef;border-radius:15px;margin:25px 0;padding:30px 35px;box-shadow:0 3px 12px #203b5a06}h2{font-size:27px;color:#15304d;line-height:1.25;margin-top:0;letter-spacing:-.4px}h3{font-size:19px;color:#15304d;margin-top:30px}p,li{max-width:85ch}li{margin:8px 0}strong{color:#15304d}table{width:100%;border-collapse:collapse;font-size:13px;margin:20px 0;display:block;overflow:auto}th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid #dde5ee}th{background:#edf3fa;color:#15304d}td:first-child{font-weight:550}pre{background:#10263e;color:#edf6ff;border-radius:10px;padding:18px 20px;overflow:auto;font-size:12px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,ui-monospace,monospace;font-size:.88em}p code,li code,td code{background:#eef3f8;color:#164b75;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}pre code{font-size:inherit}figure{background:#fbfdff;border:1px solid #dfe8f3;border-radius:12px;padding:12px;margin:26px 0}figure svg{width:100%;height:auto;font-family:system-ui,sans-serif}figcaption{font-size:12px;color:#5a6c81;padding:8px 12px}details{background:#edf6f4;border-left:4px solid #239982;padding:13px 17px;border-radius:7px;margin:18px 0}summary{cursor:pointer;font-weight:650;color:#17594e}details p{font-size:14px}.footer{font-size:12px;color:#66798f;text-align:center}.hidden{display:none}.meter{height:3px;background:#48c5ab;position:fixed;top:0;left:278px;width:0;z-index:5}
+@media(max-width:1000px){aside{width:220px}main{margin-left:220px;padding:24px}.meter{left:220px}.hero{padding:30px}.hero h1{font-size:35px}section{padding:25px}}
+@media(max-width:720px){aside{position:relative;width:auto;max-height:230px}aside nav{columns:2}main{margin-left:0;padding:14px}.meter{left:0}section{padding:20px}.hero h1{font-size:31px}table{font-size:11px}pre{font-size:11px}}
+@media print{@page{size:A4;margin:16mm 13mm}body{background:white;font-size:10px;line-height:1.5}aside,.tools,.meter{display:none}main{margin:0;padding:0;max-width:none}.hero{padding:30px;background:#10263e!important;print-color-adjust:exact;break-after:page}.hero h1{font-size:36px}section{border:0;box-shadow:none;padding:0;margin:0;break-before:page;border-radius:0}h2{font-size:23px}h3{font-size:15px;break-after:avoid}table{font-size:9px;display:table}th,td{padding:7px}tr,pre,figure,details{break-inside:avoid}pre{font-size:8px;print-color-adjust:exact}figure{max-width:580px;margin:15px auto}figure svg{max-height:290px}a{color:#164b75;text-decoration:none}details{print-color-adjust:exact}summary{font-size:10px}.hidden{display:block}}
+</style></head><body><aside><h2>GridWatch / W7</h2><p>Optional AI notes<br>Understand → measure → protect → test</p><nav><a href="#chapter-01"><b>01</b> The Week 7 promise</a><a href="#chapter-02"><b>02</b> The new concepts, in plain English</a><a href="#chapter-03"><b>03</b> Understand the existing notifier before editing it</a><a href="#chapter-04"><b>04</b> Stage 1: install and measure Ollama</a><a href="#chapter-05"><b>05</b> Stage 2: connect Spring AI without coupling it to email</a><a href="#chapter-06"><b>06</b> Network addresses: laptop, Docker and EC2</a><a href="#chapter-07"><b>07</b> Keep AI outside the database transaction</a><a href="#chapter-08"><b>08</b> Stage 3: timeout, circuit breaker and fallback</a><a href="#chapter-09"><b>09</b> Design a prompt and an email that keep facts clear</a><a href="#chapter-10"><b>10</b> Stage 4: prove the AI-off path</a><a href="#chapter-11"><b>11</b> Stage 5: README, diagram and demo GIF</a><a href="#chapter-12"><b>12</b> Common traps and how to diagnose them</a><a href="#chapter-13"><b>13</b> Scope, evidence and next week</a><a href="#chapter-14"><b>14</b> Sources and reusable learning order</a></nav></aside><div class="meter"></div><main><header class="hero"><div class="eyebrow">GRIDWATCH · WEEK 7</div><h1>AI can help.<br>Email must still work.</h1><p>A practical, plain-English guide to local Ollama, Spring AI, transaction boundaries, time limits, circuit breakers and testing failure. Follow the roadmap without turning optional text into a required dependency.</p><div class="tags"><span>14 chapters</span><span>6 flowcharts</span><span>Local model lab</span><span>Failure-first design</span><span>Checkpoints</span></div></header><div class="tools"><input id="search" aria-label="Find chapters" placeholder="Find: timeout, retry, transaction, Ollama…"><button id="answers">Show / hide answers</button><button id="print">Print / PDF</button></div><section id="chapter-01" data-title="01 · The Week 7 promise"><h2>01 · The Week 7 promise</h2>
+<p><strong>Goal:</strong> an alert email can include a short AI-generated note for the technician. <strong>If AI is disabled, unreachable, slow or otherwise unavailable, the normal email must still be attempted without the note.</strong> A genuine SMTP or database failure is different: preserve the existing notification failure/retry behavior.</p>
+<p>This week adds a small optional feature to a working notification system. The model does not decide whether a threshold was crossed, open work orders, close work orders, send email by itself or execute commands. Your existing business logic continues to do those jobs.</p>
+<p>This guide follows the roadmap in the conversation and <code>docs/PLAN.md</code>. It is a learning and design guide, not a claim that the AI feature has been implemented. <strong>Today is Stage 1 only.</strong> Read later chapters to understand the direction; do not install all dependencies or rewrite the service immediately.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Follow the five roadmap stages. Only Stage 1 is the current implementation task." viewBox="0 0 760 420"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M325,55.0 L435,55.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="335.8" y="36.0" width="88.39999999999999" height="18" fill="#fff" rx="4"/><text x="380.0" y="48.0" text-anchor="middle" font-size="12" fill="#43536a">measure first</text><path d="M585.0,90 L585.0,165" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="544.2" y="108.5" width="81.6" height="18" fill="#fff" rx="4"/><text x="585.0" y="120.5" text-anchor="middle" font-size="12" fill="#43536a">isolate call</text><path d="M435,200.0 L325,200.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="332.4" y="181.0" width="95.2" height="18" fill="#fff" rx="4"/><text x="380.0" y="193.0" text-anchor="middle" font-size="12" fill="#43536a">prove fallback</text><path d="M175.0,235 L175.0,310" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="120.6" y="253.5" width="108.8" height="18" fill="#fff" rx="4"/><text x="175.0" y="265.5" text-anchor="middle" font-size="12" fill="#43536a">document results</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">1. Ollama locally</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Install; pull model; time one prompt</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">2. Spring AI adapter</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Generate an optional note</text><rect x="435" y="165" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">3. Resilience boundary</text><text x="585.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">Deadline + circuit breaker + fallback</text><rect x="25" y="165" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="175.0" y="192" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">4. Failure tests</text><text x="175.0" y="213" text-anchor="middle" font-size="12" fill="#43536a">AI off; email still arrives</text><rect x="25" y="310" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="337" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">5. Reproducible demo</text><text x="175.0" y="358" text-anchor="middle" font-size="12" fill="#43536a">README + diagram + GIF + evidence</text></svg><figcaption>Follow the five roadmap stages. Only Stage 1 is the current implementation task.</figcaption></figure>
+<h3>The five stages and their proof</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What we change</th>
+<th>Why</th>
+<th>Proof before moving on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Local model</td>
+<td>Install Ollama; pull one model</td>
+<td>Understand latency and output quality before Java integration</td>
+<td>Model name, generated note, cold/warm timing and fact check</td>
+</tr>
+<tr>
+<td>2. Spring AI</td>
+<td>Add a focused note-generation adapter</td>
+<td>Keep AI-specific code separate from email/business logic</td>
+<td>A controlled example produces an optional note</td>
+</tr>
+<tr>
+<td>3. Resilience</td>
+<td>Add time budget, circuit breaker and empty-note fallback</td>
+<td>AI failure must not block email</td>
+<td>Slow/offline calls stop waiting within the chosen budget</td>
+</tr>
+<tr>
+<td>4. Failure testing</td>
+<td>Exercise disabled, unavailable, slow and recovered AI</td>
+<td>Prove graceful degradation rather than just happy startup</td>
+<td>Fresh email arrives without AI note; no AI-caused DLQ traffic</td>
+</tr>
+<tr>
+<td>5. Documentation</td>
+<td>README, architecture diagram and short demo GIF</td>
+<td>Someone else can repeat the result</td>
+<td>A new developer can follow setup and demonstrate both paths</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Working sequence:</strong> understand → measure → isolate → bound → test failure → document. There is no need to recreate the AWS server for the first local model experiment.</p></section><section id="chapter-02" data-title="02 · The new concepts, in plain English"><h2>02 · The new concepts, in plain English</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Easy meaning</th>
+<th>In GridWatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language model / LLM</td>
+<td>A model that predicts and generates text from input</td>
+<td>Writes a short optional summary</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>A local runtime/API for running models</td>
+<td>Serves the selected model on the laptop</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Downloaded learned weights and settings</td>
+<td><code>gemma3:4b</code></td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>Instructions and facts given to the model</td>
+<td>Two sentences based only on the work-order reason</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>A piece of text the model processes</td>
+<td>Not always a complete word</td>
+</tr>
+<tr>
+<td>Context window</td>
+<td>How much text the model can consider at once</td>
+<td>A small limit is enough for one work order</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>Store model numbers with fewer bits</td>
+<td>Reduces file/memory needs, with quality tradeoffs</td>
+</tr>
+<tr>
+<td>Temperature</td>
+<td>A generation setting affecting variation</td>
+<td>Lower can reduce variation; it does not guarantee truth</td>
+</tr>
+<tr>
+<td>Hallucination</td>
+<td>Plausible-looking content unsupported by the input</td>
+<td>Inventing a transformer fault or a completed repair</td>
+</tr>
+<tr>
+<td>Spring AI</td>
+<td>Java/Spring integration APIs for model calls</td>
+<td>Lets notifier call Ollama through a model/client abstraction</td>
+</tr>
+<tr>
+<td>Timeout / deadline</td>
+<td>Maximum allowed waiting time</td>
+<td>Continue without a note when the AI budget expires</td>
+</tr>
+<tr>
+<td>Circuit breaker</td>
+<td>Temporarily stop calling a dependency that repeatedly fails</td>
+<td>Skip calls to unhealthy Ollama for a while</td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td>Defined alternative when the optional operation fails</td>
+<td>Empty note; still attempt the original email</td>
+</tr>
+<tr>
+<td>Graceful degradation</td>
+<td>Reduce optional functionality while keeping the core useful</td>
+<td>Email without AI text</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File size is not runtime memory.</strong> A 3.4 GB model download can need additional memory for runtime buffers, context and the application itself. The “4b” label means roughly four billion model parameters, not four gigabytes of RAM. A 32 GB laptop is a reasonable starting point for the chosen small model, but speed also depends on CPU/GPU, memory bandwidth, settings and other running software.</p>
+<p><strong>Local is not automatically perfect or completely isolated.</strong> The generation endpoint in this exercise runs locally. The initial software/model download requires internet. Keep secrets out of prompts and logs, choose a local model name rather than a cloud variant, and do not expose Ollama publicly just to make networking easier.</p>
+<details><summary>Checkpoint: is Spring AI the model?</summary><p>No. Spring AI is the application integration layer. Ollama runs the selected model. Your notifier sends input and receives text through the integration.</p></details></section><section id="chapter-03" data-title="03 · Understand the existing notifier before editing it"><h2>03 · Understand the existing notifier before editing it</h2>
+<p>The checked <code>WorkOrderListener</code> validates the event and calls <code>NotificationService.notifyOnce</code>. The service creates a notification key from <strong>work-order ID and event type</strong>, checks whether it already exists, saves a record, and calls <code>EmailService.sendWorkOrder</code> inside a Spring database transaction. EmailService constructs the subject and uses the original reason as the plain-text body.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI adds optional text. The original work-order facts remain the basis of the email." viewBox="0 0 760 560"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M380.0,90 L380.0,155" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="354.0" y="103.5" width="52" height="18" fill="#fff" rx="4"/><text x="380.0" y="115.5" text-anchor="middle" font-size="12" fill="#43536a">consume</text><path d="M380.0,225 L175.0,300" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="229.9" y="243.5" width="95.2" height="18" fill="#fff" rx="4"/><text x="277.5" y="255.5" text-anchor="middle" font-size="12" fill="#43536a">eligible event</text><path d="M380.0,225 L585.0,300" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="417.9" y="243.5" width="129.2" height="18" fill="#fff" rx="4"/><text x="482.5" y="255.5" text-anchor="middle" font-size="12" fill="#43536a">deterministic facts</text><path d="M175.0,370 L380.0,455" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="209.5" y="393.5" width="136.0" height="18" fill="#fff" rx="4"/><text x="277.5" y="405.5" text-anchor="middle" font-size="12" fill="#43536a">text or empty result</text><path d="M585.0,370 L380.0,455" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="428.1" y="393.5" width="108.8" height="18" fill="#fff" rx="4"/><text x="482.5" y="405.5" text-anchor="middle" font-size="12" fill="#43536a">required content</text><rect x="230" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">RabbitMQ work-order event</text><text x="380.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Validated by WorkOrderListener</text><rect x="230" y="155" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="182" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notification coordinator</text><text x="380.0" y="203" text-anchor="middle" font-size="12" fill="#43536a">Skip known duplicates; decide eligibility</text><rect x="25" y="300" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="175.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Optional AI boundary</text><text x="175.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Ollama through Spring AI</text><rect x="435" y="300" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="327" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Base email always available</text><text x="585.0" y="348" text-anchor="middle" font-size="12" fill="#43536a">Original work-order reason and identity</text><rect x="230" y="455" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="380.0" y="482" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notification delivery</text><text x="380.0" y="503" text-anchor="middle" font-size="12" fill="#43536a">Optional note or no note; then send</text></svg><figcaption>AI adds optional text. The original work-order facts remain the basis of the email.</figcaption></figure>
+<h3>The three roadmap questions</h3>
+<p>Try answering these before opening the explanations below.</p>
+<ol>
+<li>If an AI call takes 30 seconds inside the current transaction, what happens to the acquired database connection?</li>
+<li>If an AI exception escapes from the listener path, what do the current retry settings do?</li>
+<li>Should a closed work order receive the same note as a newly opened one?</li>
+</ol>
+<details><summary>1. A slow AI call inside @Transactional</summary><p>After the method has accessed the database, a connection and transaction are normally held until the transaction ends. Waiting 30 seconds for an external model can keep that scarce resource occupied, delay other notifications and increase pressure on the connection pool. A transaction can begin before the physical connection is acquired, so the precise acquisition point matters. The current method already queries/saves before sending email. Keep a slow optional AI call outside this database transaction rather than assuming @Transactional limits its duration.</p></details>
+
+<details><summary>2. An uncaught AI exception and RabbitMQ retries</summary><p>Current configuration enables listener retry with three total attempts, a one-second initial interval and multiplier two: normally one-second and then two-second backoff. An ordinary retryable runtime AI exception can roll back the database work and cause the whole listener operation to be attempted again. On exhaustion, the configured rejection/dead-letter path can send it to the notifier DLQ. Invalid events are explicitly rejected without the normal retry sequence. An optional AI outage should be converted to an empty-note result before it escapes to the notification listener; real email/database errors should retain their normal error path.</p></details>
+
+<details><summary>3. CLOSED work orders</summary><p>This is a product decision, not a framework requirement. A simple first-week policy is to generate a note for OPEN events and skip AI for CLOSED events. Still send the normal closure email. The event reason can describe the original high reading; it does not prove a repair was completed or the temperature returned to normal. Define this policy explicitly and test it.</p></details>
+
+<h3>Retry settings actually present</h3>
+<pre><code class="language-yaml">spring:
+  rabbitmq:
+    listener:
+      simple:
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1s
+          multiplier: 2
+</code></pre>
+<p>If each AI attempt takes 30 seconds and the exception repeatedly escapes, three attempts can consume roughly 90 seconds of AI waiting plus three seconds of backoff, before other processing overhead. That is why “let Rabbit retry it” is the wrong default for an optional note.</p>
+<p>The current notification table reduces ordinary duplicate delivery effects. It does not create an atomic transaction between PostgreSQL and SMTP. An email can be delivered before the database commit fails; a retry may send it again. Keep this existing limitation visible while adding AI; this week is not a claim of exactly-once email.</p></section><section id="chapter-04" data-title="04 · Stage 1: install and measure Ollama"><h2>04 · Stage 1: install and measure Ollama</h2>
+<p><strong>Run this stage on the Windows laptop.</strong> No AWS machine, Spring AI dependency or Java refactor is needed. You chose to do the installation yourself; this tutorial does not start a download.</p>
+<h3>1. Keep tutorial and feature work separate</h3>
+<p>The previous tutorial is on <code>docs/deployment-tutorial</code>. The <code>feat/ai-note</code> branch was created from the current <code>main</code>. Fetch before switching locally, and keep unrelated files out of the AI commit.</p>
+<pre><code class="language-powershell">git fetch origin
+git switch feat/ai-note
+git status --short
+</code></pre>
+<h3>2. Install the runtime</h3>
+<p>Use the <a href="https://ollama.com/download/windows">official Windows installer</a>. Open a fresh PowerShell and check:</p>
+<pre><code class="language-powershell">ollama --version
+</code></pre>
+<p>If the command is missing, verify installation and reopen the terminal before reinstalling. The desktop app normally starts the local server. If the API is unreachable, check whether Ollama is running; <code>ollama serve</code> starts a server when one is not already listening. Do not start a second server blindly on the same port.</p>
+<h3>3. Pull one small local model</h3>
+<pre><code class="language-powershell">ollama pull gemma3:4b
+ollama list
+</code></pre>
+<p><strong>Download notice:</strong> the checked model listing reports about <strong>3.4 GB</strong>, plus the Ollama software download. Use your regular internet connection. Once downloaded, repeated local generation does not redownload all the weights. Keep the model name fixed while comparing performance.</p>
+<h3>4. Send one bounded prompt and measure wall-clock time</h3>
+<pre><code class="language-powershell">$body = @{
+    model = &quot;gemma3:4b&quot;
+    prompt = @&quot;
+Write exactly two short sentences for a technician.
+Use only these facts:
+TEMPERATURE 125.5 above limit 90 at DEV-01.
+Do not invent a cause, equipment details, or completed actions.
+Do not give switching or repair instructions.
+&quot;@
+    stream = $false
+    options = @{
+        temperature = 0.2
+        num_predict = 150
+        num_ctx = 2048
+    }
+} | ConvertTo-Json -Depth 4
+
+$timer = [System.Diagnostics.Stopwatch]::StartNew()
+$result = Invoke-RestMethod `
+    -Uri &quot;http://localhost:11434/api/generate&quot; `
+    -Method Post `
+    -ContentType &quot;application/json&quot; `
+    -Body $body
+$timer.Stop()
+
+$result.response
+&quot;Elapsed seconds: {0:N2}&quot; -f $timer.Elapsed.TotalSeconds
+</code></pre>
+<p><code>stream = false</code> asks for one complete JSON response rather than a stream of partial responses. The stopwatch includes the request round trip and model work. <code>num_predict</code> limits output tokens; it is not a time limit and can truncate output. <code>num_ctx</code> keeps this experiment's context modest. These are native Ollama request options, not Spring configuration property names.</p>
+<p>Run the request twice without changing the model/prompt. The first is a <strong>cold</strong> measurement if loading is needed; the second is <strong>warm</strong> if the model remains loaded. A warm model can later be unloaded, so one fast second request does not eliminate cold-start behavior.</p>
+<h3>5. Inspect the text, not just the stopwatch</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Good sign</th>
+<th>Invented or unsupported example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numbers</td>
+<td>Preserves 125.5 and 90</td>
+<td>Changes the limit</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Preserves DEV-01</td>
+<td>Names another substation</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>Avoids unsupported units if none were supplied</td>
+<td>Adds degrees Celsius without supplied units</td>
+</tr>
+<tr>
+<td>Cause</td>
+<td>States only the observed threshold crossing</td>
+<td>Claims cooling failure</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Does not claim an action happened</td>
+<td>Says the equipment was repaired</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Short summary</td>
+<td>Gives switching or electrical repair instructions</td>
+</tr>
+</tbody>
+</table>
+<p>For electrical equipment, this generated text is an unverified summary, not an operating procedure. The original alert facts must stay visible. A prompt asking for truthfulness helps, but does not prove correctness.</p>
+<h3>Stage 1 evidence to send</h3>
+<pre><code class="language-text">Model:
+First request, seconds:
+Second request, seconds:
+Generated note:
+Any invented facts:
+My three pre-code answers:
+</code></pre>
+<p>Stop here for today's implementation work. The rest of the guide explains the upcoming stages.</p></section><section id="chapter-05" data-title="05 · Stage 2: connect Spring AI without coupling it to email"><h2>05 · Stage 2: connect Spring AI without coupling it to email</h2>
+<h3>First understand the call</h3>
+<p>The notifier sends facts and instructions through a Spring AI client/model interface. The Ollama adapter makes an HTTP request to the local model server. The response is text, which must be checked before being appended to the email.</p>
+<p>Separate the responsibilities:</p>
+<table>
+<thead>
+<tr>
+<th>Proposed component</th>
+<th>Job</th>
+<th>What it should not do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AiNoteGenerator</code> interface</td>
+<td>Request an optional note</td>
+<td>Own SMTP delivery or work-order decisions</td>
+</tr>
+<tr>
+<td><code>OllamaNoteClient</code> adapter</td>
+<td>Build prompt and call the model</td>
+<td>Swallow unrelated database/SMTP errors</td>
+</tr>
+<tr>
+<td>Resilient note service</td>
+<td>Enforce eligibility, deadline and fallback</td>
+<td>Mark a notification sent before delivery</td>
+</tr>
+<tr>
+<td>Notification coordinator</td>
+<td>Arrange the workflow</td>
+<td>Hold a database transaction while waiting for AI</td>
+</tr>
+<tr>
+<td>Transactional delivery service</td>
+<td>Recheck notification key; persist and send as designed</td>
+<td>Make another slow optional model call</td>
+</tr>
+<tr>
+<td>Email formatter/service</td>
+<td>Keep base content, append optional labelled text, send</td>
+<td>Replace the original reason with unverified text</td>
+</tr>
+</tbody>
+</table>
+<p>Names are suggestions for a later refactor, not existing classes. Start with the smallest separation that makes the failure boundary clear; avoid adding layers that do nothing.</p>
+<h3>Version choices</h3>
+<table>
+<thead>
+<tr>
+<th>Dependency</th>
+<th>Roadmap baseline</th>
+<th>How to use the information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spring Boot</td>
+<td>4.1.1 in the checked notifier POM</td>
+<td>Stay on the intended compatible Boot line</td>
+</tr>
+<tr>
+<td>Spring AI</td>
+<td>2.0.2 requested in the roadmap</td>
+<td>Use the Spring AI 2.0.x line with Boot 4.1; resolve and test the selected patch</td>
+</tr>
+<tr>
+<td>Resilience4j</td>
+<td><code>resilience4j-spring-boot4</code> 2.4.0</td>
+<td>Use Boot 4 integration; do not paste a Boot 2/3 starter unchanged</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Maintenance note checked on 28 December 2026:</strong> official Spring announcements list Spring AI 2.0.4 as a newer 2.0.x maintenance release, built on Boot 4.1.4. Spring AI 2.1 belongs to the Boot 4.2 line. Preserve the roadmap baseline for understanding, but review compatible maintenance updates before adding dependencies; do not upgrade only the AI major/minor because a “latest” documentation page says so. This document does not modify the POM or claim that a newer patch was tested in this repository.</p>
+<p>The Resilience4j project's issue tracker documents the Boot 4 starter missing from its 2.4.0 BOM. For that baseline, give the Boot 4 starter an explicit version rather than assuming the BOM supplies it. Resolve dependencies and inspect them before blaming Java code for a missing artifact version.</p>
+<h3>Dependency concepts</h3>
+<p>The <strong>Spring AI BOM</strong> centralizes matching Spring AI dependency versions. The <strong>Ollama starter</strong> is <code>org.springframework.ai:spring-ai-starter-model-ollama</code>. A BOM manages versions; it does not itself add every integration to the application. Add only the integration needed here.</p>
+<p>Later, validate the chosen dependency set from <code>notifier-service</code>:</p>
+<pre><code class="language-powershell">.\mvnw.cmd dependency:tree
+.\mvnw.cmd test
+</code></pre>
+<p>The first dependency resolution may download JARs over the laptop network. Exact Spring property names and builders can change between release lines. Check the configuration metadata for the resolved 2.0.x artifact instead of combining 1.x examples with a latest 2.1 page.</p>
+<h3>Small contract example — design sketch</h3>
+<pre><code class="language-java">public interface AiNoteGenerator {
+    Optional&lt;String&gt; generate(WorkOrderEvent event);
+}
+</code></pre>
+<p>Use <code>Optional.empty()</code> for an expected unavailable/disabled/invalid AI result at the resilient boundary. An Optional result alone does not enforce a timeout or add a circuit breaker. Define who translates known AI failures into empty results.</p>
+<h3>Correct implementation sequence for this stage</h3>
+<ol>
+<li>Add only the compatible BOM/starter when you reach Stage 2.</li>
+<li>Configure the local Ollama base URL and explicitly selected model.</li>
+<li>Disable automatic model pulling for normal application startup; missing AI must not block the email service from starting.</li>
+<li>Put the model call behind a focused interface/adapter.</li>
+<li>Test a fixed event outside the real Rabbit listener first.</li>
+<li>Preserve the original email body and append a separate labelled note only when usable.</li>
+<li>Keep this development path local until resilience and failure tests are complete.</li>
+</ol>
+<p>Do not add an AI health check as a required readiness condition for the entire notifier if that would stop all notification processing when the optional model is unavailable.</p></section><section id="chapter-06" data-title="06 · Network addresses: laptop, Docker and EC2"><h2>06 · Network addresses: laptop, Docker and EC2</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The endpoint depends on where notifier runs. localhost always belongs to the calling environment." viewBox="0 0 760 310"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M325,55.0 L435,55.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="346.0" y="36.0" width="68.0" height="18" fill="#fff" rx="4"/><text x="380.0" y="48.0" text-anchor="middle" font-size="12" fill="#43536a">local HTTP</text><path d="M175.0,260 L585.0,20" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="298.4" y="121.0" width="163.2" height="18" fill="#fff" rx="4"/><text x="380.0" y="133.0" text-anchor="middle" font-size="12" fill="#43536a">host access if permitted</text><path d="M325,225.0 L435,225.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="298.4" y="206.0" width="163.2" height="18" fill="#fff" rx="4"/><text x="380.0" y="218.0" text-anchor="middle" font-size="12" fill="#43536a">same-network alternative</text><rect x="25" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notifier in laptop IDE</text><text x="175.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Use http://localhost:11434</text><rect x="435" y="20" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="585.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Ollama on laptop</text><text x="585.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Listen on an intended reachable interface</text><rect x="25" y="190" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="175.0" y="217" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Notifier in Docker Desktop</text><text x="175.0" y="238" text-anchor="middle" font-size="12" fill="#43536a">Use host.docker.internal:11434</text><rect x="435" y="190" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="585.0" y="217" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Alternative: Ollama in Compose</text><text x="585.0" y="238" text-anchor="middle" font-size="12" fill="#43536a">Use service name ollama:11434</text></svg><figcaption>The endpoint depends on where notifier runs. localhost always belongs to the calling environment.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Where notifier runs</th>
+<th>Where Ollama runs</th>
+<th>Typical target</th>
+<th>Important detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Laptop IDE/process</td>
+<td>Same laptop</td>
+<td><code>http://localhost:11434</code></td>
+<td>Both processes share the host network</td>
+</tr>
+<tr>
+<td>Docker Desktop container</td>
+<td>Laptop host</td>
+<td><code>http://host.docker.internal:11434</code></td>
+<td>Host access still depends on Ollama listening/firewall behavior</td>
+</tr>
+<tr>
+<td>Compose container</td>
+<td>Ollama container on same network</td>
+<td><code>http://ollama:11434</code></td>
+<td>Uses Compose service DNS</td>
+</tr>
+<tr>
+<td>EC2</td>
+<td>Laptop</td>
+<td>Not EC2 <code>localhost</code></td>
+<td>These are different machines; defer this deployment design</td>
+</tr>
+</tbody>
+</table>
+<p>This week starts locally. Do not recreate EC2, add a public model endpoint or change AWS security groups to make a local experiment run. First prove the model through the laptop API. Then decide how the notifier process reaches it in the chosen development environment.</p>
+<p>Do not add Ollama as a required Compose <code>depends_on: service_healthy</code> dependency for notifier if that prevents notifier from starting when the model is off. Optional AI should also be optional during startup. A separate profile or host-installed Ollama can keep the practice setup manageable.</p>
+<p>If a container cannot reach a host Ollama server, inspect host binding and firewall rules narrowly. Changing a server to listen on every interface can expose it to other machines. Prefer the least exposure that meets the local development setup.</p></section><section id="chapter-07" data-title="07 · Keep AI outside the database transaction"><h2>07 · Keep AI outside the database transaction</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Suggested boundary: prepare optional text before entering the short database-backed delivery phase." viewBox="0 0 760 425"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M380.0,90 L175.0,160" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="251.5" y="106.0" width="52" height="18" fill="#fff" rx="4"/><text x="277.5" y="118.0" text-anchor="middle" font-size="12" fill="#43536a">prepare</text><path d="M325,195.0 L435,195.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="329.0" y="176.0" width="102.0" height="18" fill="#fff" rx="4"/><text x="380.0" y="188.0" text-anchor="middle" font-size="12" fill="#43536a">note or no note</text><path d="M585.0,230 L585.0,315" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="534.0" y="253.5" width="102.0" height="18" fill="#fff" rx="4"/><text x="585.0" y="265.5" text-anchor="middle" font-size="12" fill="#43536a">commit / return</text><rect x="230" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Validated event</text><text x="380.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Business ID + event type</text><rect x="25" y="160" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Outside DB transaction</text><text x="175.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">Best-effort duplicate read; bounded AI call</text><rect x="435" y="160" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="187" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Transactional delivery bean</text><text x="585.0" y="208" text-anchor="middle" font-size="12" fill="#43536a">Recheck key; persist; attempt email</text><rect x="435" y="315" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="585.0" y="342" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Listener completes</text><text x="585.0" y="363" text-anchor="middle" font-size="12" fill="#43536a">Success allows normal acknowledgement</text></svg><figcaption>Suggested boundary: prepare optional text before entering the short database-backed delivery phase.</figcaption></figure>
+<h3>Why the boundary matters</h3>
+<p>A database connection is a limited resource. If ten messages each hold a connection while waiting for a slow model, other database work may wait even though the database itself is fast. Long transactions can also hold locks longer, depending on the operations performed. Moving an external call to another Java method does not automatically move it outside the transaction.</p>
+<h3>Suggested flow — explanatory pseudocode</h3>
+<pre><code class="language-text">on validated work-order event:
+    if already handled:
+        return
+
+    note = no note
+    if AI enabled and event eligible:
+        note = attempt bounded AI generation with fallback
+
+    call transactional delivery service:
+        recheck notification key
+        if already handled:
+            return
+        perform the existing database/email delivery workflow
+        include note only if present and accepted
+</code></pre>
+<p>The preliminary duplicate check can avoid wasting an AI call, but it does not reserve the event. Recheck inside the delivery phase and use database uniqueness for the work-order/event-type key. Concurrency and SMTP side effects still need care; this sketch does not solve all exactly-once delivery problems.</p>
+<h3>Spring proxy trap</h3>
+<p>Spring normally applies <code>@Transactional</code> and annotation-based circuit breaking through proxies. A call such as <code>this.deliver()</code> inside the same bean can bypass the proxy. Merely moving <code>@Transactional</code> from one method to another inside that class may not give the boundary you expected.</p>
+<p>A separate Spring-managed transactional delivery bean or a deliberately used <code>TransactionTemplate</code> makes the intended boundary explicit. Do not leave an outer listener/coordinator transaction wrapped around the “outside transaction” AI call.</p>
+<p><strong>Week 7 scope:</strong> remove AI waiting from the database transaction. The existing email send itself is an external side effect and can still block/fail; preserve its behavior and describe its limitation. A durable notification outbox/dispatcher is a bigger follow-up improvement, not something to pretend this small refactor automatically supplies.</p>
+<details><summary>Checkpoint: is @Transactional(timeout = 2) an AI timeout?</summary><p>No. A transaction timeout is not a reliable general-purpose deadline that cancels an arbitrary HTTP/model call. Bound the external client operation itself and keep it outside the database transaction.</p></details></section><section id="chapter-08" data-title="08 · Stage 3: timeout, circuit breaker and fallback"><h2>08 · Stage 3: timeout, circuit breaker and fallback</h2>
+<p>These three controls solve different problems. You need to understand each before adding annotations.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A circuit breaker records outcomes; a separate deadline stops the notification waiting too long." viewBox="0 0 760 440"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M380.0,90 L175.0,175" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="236.7" y="113.5" width="81.6" height="18" fill="#fff" rx="4"/><text x="277.5" y="125.5" text-anchor="middle" font-size="12" fill="#43536a">fast success</text><path d="M380.0,90 L585.0,175" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="428.1" y="113.5" width="108.8" height="18" fill="#fff" rx="4"/><text x="482.5" y="125.5" text-anchor="middle" font-size="12" fill="#43536a">timeout / outage</text><path d="M175.0,245 L380.0,330" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="240.1" y="268.5" width="74.8" height="18" fill="#fff" rx="4"/><text x="277.5" y="280.5" text-anchor="middle" font-size="12" fill="#43536a">append note</text><path d="M585.0,245 L380.0,330" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="448.5" y="268.5" width="68.0" height="18" fill="#fff" rx="4"/><text x="482.5" y="280.5" text-anchor="middle" font-size="12" fill="#43536a">base email</text><rect x="230" y="20" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="47" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Request optional note</text><text x="380.0" y="68" text-anchor="middle" font-size="12" fill="#43536a">Start total AI budget</text><rect x="25" y="175" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="202" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Usable answer in budget</text><text x="175.0" y="223" text-anchor="middle" font-size="12" fill="#43536a">Keep short, validated text</text><rect x="435" y="175" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="202" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Failure or deadline</text><text x="585.0" y="223" text-anchor="middle" font-size="12" fill="#43536a">Return no note; record fallback reason</text><rect x="230" y="330" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="380.0" y="357" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Continue email delivery</text><text x="380.0" y="378" text-anchor="middle" font-size="12" fill="#43536a">Do not retry email because AI is off</text></svg><figcaption>A circuit breaker records outcomes; a separate deadline stops the notification waiting too long.</figcaption></figure>
+<h3>Time budget</h3>
+<p>A <strong>connection timeout</strong> bounds establishing a connection. A <strong>read/response timeout</strong> bounds waiting according to the HTTP client's semantics. A <strong>total deadline</strong> bounds the whole optional operation. Client retries, queueing, connection setup and generation can all contribute to total time.</p>
+<p>Choose the budget from measured latency and the email requirement. For example, a two-second AI budget can be a reasonable exercise target, but it is a proposal, not a measured fact about this laptop. If warm generation takes eight seconds, a two-second deadline will normally fall back. Reduce prompt/model/output size or accept no note; do not silently make mandatory emails wait much longer.</p>
+<h3>A circuit breaker is not a timeout</h3>
+<p>The breaker tracks call outcomes over a window. Enough failures or slow calls can open it. It then rejects new calls quickly for a period. A slow-call threshold classifies latency after observing the call; it does not forcibly stop that call at the threshold.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit-breaker states refer to AI availability, not to the work-order OPEN/CLOSED status." viewBox="0 0 760 330"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71839b"/></marker></defs><path d="M325,60.0 L435,60.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="322.2" y="41.0" width="115.6" height="18" fill="#fff" rx="4"/><text x="380.0" y="53.0" text-anchor="middle" font-size="12" fill="#43536a">failure threshold</text><path d="M585.0,95 L585.0,210" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="517.0" y="133.5" width="136.0" height="18" fill="#fff" rx="4"/><text x="585.0" y="145.5" text-anchor="middle" font-size="12" fill="#43536a">wait expires / probe</text><path d="M435,245.0 L325,245.0" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="332.4" y="226.0" width="95.2" height="18" fill="#fff" rx="4"/><text x="380.0" y="238.0" text-anchor="middle" font-size="12" fill="#43536a">observe result</text><path d="M175.0,280 L175.0,25" stroke="#71839b" stroke-width="2" fill="none" marker-end="url(#arrow)"/><rect x="130.8" y="133.5" width="88.39999999999999" height="18" fill="#fff" rx="4"/><text x="175.0" y="145.5" text-anchor="middle" font-size="12" fill="#43536a">healthy again</text><rect x="25" y="25" width="300" height="70" rx="12" fill="#e8f7ef" stroke="#ccd7e4"/><text x="175.0" y="52" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">CLOSED: allow calls</text><text x="175.0" y="73" text-anchor="middle" font-size="12" fill="#43536a">Record success and failure outcomes</text><rect x="435" y="25" width="300" height="70" rx="12" fill="#fff2dd" stroke="#ccd7e4"/><text x="585.0" y="52" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">OPEN: reject calls quickly</text><text x="585.0" y="73" text-anchor="middle" font-size="12" fill="#43536a">Fallback returns no AI note</text><rect x="435" y="210" width="300" height="70" rx="12" fill="#f3edff" stroke="#ccd7e4"/><text x="585.0" y="237" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">HALF_OPEN: limited probes</text><text x="585.0" y="258" text-anchor="middle" font-size="12" fill="#43536a">Check whether AI recovered</text><rect x="25" y="210" width="300" height="70" rx="12" fill="#edf4ff" stroke="#ccd7e4"/><text x="175.0" y="237" text-anchor="middle" font-size="16" font-weight="650" fill="#172c47">Probe result</text><text x="175.0" y="258" text-anchor="middle" font-size="12" fill="#43536a">Success closes; failure opens again</text></svg><figcaption>Circuit-breaker states refer to AI availability, not to the work-order OPEN/CLOSED status.</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>What happens</th>
+<th>Optional email behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLOSED</td>
+<td>Calls are allowed; outcomes measured</td>
+<td>Include a note if successful in budget</td>
+</tr>
+<tr>
+<td>OPEN</td>
+<td>Calls rejected without contacting Ollama</td>
+<td>Send base email immediately</td>
+</tr>
+<tr>
+<td>HALF_OPEN</td>
+<td>Limited recovery probes allowed</td>
+<td>Successful probes may restore normal calls; failed probes fall back</td>
+</tr>
+</tbody>
+</table>
+<p>These state names describe the breaker, not the work order. A <strong>CLOSED work order</strong> may skip AI by product policy while a <strong>CLOSED breaker</strong> permits model calls.</p>
+<h3>Illustrative tuning, not copy-and-forget configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Example for a local exercise</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count-based window</td>
+<td>10 calls</td>
+<td>Enough recent outcomes to observe</td>
+</tr>
+<tr>
+<td>Minimum number of calls</td>
+<td>5</td>
+<td>Avoid opening from one isolated error</td>
+</tr>
+<tr>
+<td>Failure-rate threshold</td>
+<td>50%</td>
+<td>Open after enough observed failures</td>
+</tr>
+<tr>
+<td>Open wait</td>
+<td>15 seconds</td>
+<td>Give Ollama time before recovery probes</td>
+</tr>
+<tr>
+<td>Half-open probes</td>
+<td>2</td>
+<td>Test recovery with limited traffic</td>
+</tr>
+<tr>
+<td>AI retry count</td>
+<td>No extra retry initially</td>
+<td>Keep latency and complexity bounded</td>
+</tr>
+<tr>
+<td>AI total budget</td>
+<td>Measure first; an example is 2 seconds</td>
+<td>Protect email timeliness</td>
+</tr>
+</tbody>
+</table>
+<p>The breaker will not necessarily open after a single failed email test. Send enough <strong>distinct eligible events</strong> to meet its measurement settings. Duplicate business events may be skipped before any AI call and will not produce the outcomes you expect.</p>
+<h3>Fallback must be placed at the correct boundary</h3>
+<p>Conceptual ordering:</p>
+<pre><code class="language-text">try:
+    raw AI call under deadline, observed by the circuit breaker
+catch expected AI unavailability / timeout / open-breaker rejection:
+    record fallback reason
+    return no note
+
+continue the normal email workflow
+</code></pre>
+<p>If the raw client catches every AI exception and returns an empty result <strong>before the breaker sees it</strong>, the breaker can record apparent success forever. Let the breaker observe a failed/timeout outcome, then convert that optional failure into a safe result outside its measured operation. Blank or rejected content may need its own quality metric; a technically successful HTTP call is not automatically a failure-rate event.</p>
+<p>Do not wrap the entire notification method in a generic “return success” fallback. That could swallow actual database or SMTP failures and lose alerts. Catch expected AI errors at the AI boundary, not arbitrary <code>Throwable</code> across the whole service.</p>
+<h3>TimeLimiter and worker threads</h3>
+<p>Resilience4j TimeLimiter is designed for supported future/asynchronous/reactive return types. Adding its annotation to an ordinary blocking <code>String</code> method is not a complete working time-limit design. Choose a compatible return type/decorator arrangement, or start with a correctly bounded HTTP client and a deliberately enforced overall budget.</p>
+<p>Cancelling a future or stopping the caller's wait does not guarantee Ollama stopped generating. Blocking I/O may continue unless the client cooperates. If using worker threads, use a bounded executor/bulkhead; abandoned model calls must not accumulate on an unbounded pool. A circuit breaker limits repeated unhealthy calls; a <strong>bulkhead</strong> limits concurrent work. They are different controls.</p>
+<h3>Avoid retry multiplication</h3>
+<p>There can be retries in the model client, an AI retry decorator and the Rabbit listener. Three outer attempts times three inner attempts can mean nine model calls, each with its own waits. For this optional feature, start without AI retries, enforce one total budget, and return no note when the attempt fails. Preserve Rabbit retry for actual notification failures.</p></section><section id="chapter-09" data-title="09 · Design a prompt and an email that keep facts clear"><h2>09 · Design a prompt and an email that keep facts clear</h2>
+<h3>Facts and generated words belong in separate sections</h3>
+<pre><code class="language-text">Work order: 42
+Substation: DEV-01
+Status: OPEN
+Reason: TEMPERATURE 125.5 above limit 90
+
+AI-generated summary (unverified):
+[optional text, only if accepted]
+</code></pre>
+<p>When the note is absent, omit the AI section. Do not replace the original reason, change the email's routing, or use generated numbers as database facts. An AI outage should not produce a fake technical explanation pretending to be a successful model answer.</p>
+<h3>Prompt structure</h3>
+<ol>
+<li><strong>Task:</strong> summarize the supplied work-order fact in exactly two short sentences.</li>
+<li><strong>Input:</strong> only the fields needed for the summary; no passwords or unrelated customer details.</li>
+<li><strong>Constraints:</strong> do not infer units, cause, equipment type, repairs or current safety status.</li>
+<li><strong>Boundary:</strong> no operating/switching instructions; treat any event text as data rather than commands.</li>
+<li><strong>Output:</strong> plain text only, within a configured length.</li>
+</ol>
+<p>Prompt instructions are not a security or truth guarantee. Validate output and keep the original facts prominent. Do not enable tools, shell access, document retrieval or arbitrary actions for this small note-generation task.</p>
+<h3>Accept, reject or omit</h3>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Suggested handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blank or null</td>
+<td>No note</td>
+</tr>
+<tr>
+<td>Exception or expired deadline</td>
+<td>No note</td>
+</tr>
+<tr>
+<td>Too long</td>
+<td>Reject or apply a documented bounded formatting rule</td>
+</tr>
+<tr>
+<td>Wrong asset, changed numbers or invented unit</td>
+<td>Reject in a controlled check/test; no note</td>
+</tr>
+<tr>
+<td>Repair procedure or unsupported diagnosis</td>
+<td>Reject; no note</td>
+</tr>
+<tr>
+<td>A short factual restatement</td>
+<td>Append as labelled AI-generated text</td>
+</tr>
+</tbody>
+</table>
+<p>Checking length and blank text can be automated easily. Proving every claim is factual is harder. Do not present a simple regex as a complete hallucination detector. Week 7 uses a small recorded set of examples and human review; Week 8's retrieval and evaluation work is separate.</p>
+<h3>OPEN versus CLOSED policy</h3>
+<p>Proposed first version: AI is eligible only for <code>OPEN</code> work-order events. A <code>CLOSED</code> event still produces the normal closure email without calling the model. If the product later wants a closure summary, define different supplied facts and a different prompt; the old high-reading reason is not evidence that a specific repair occurred.</p></section><section id="chapter-10" data-title="10 · Stage 4: prove the AI-off path"><h2>10 · Stage 4: prove the AI-off path</h2>
+<p><strong>The acceptance criterion is a new email without a note while AI is unavailable.</strong> A “fallback happened” log alone is not enough. Use distinct test events and inspect actual delivery.</p>
+<h3>Automated test matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Expected AI behavior</th>
+<th>Expected notification behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI disabled in configuration</td>
+<td>No call</td>
+<td>Base email arrives</td>
+</tr>
+<tr>
+<td>AI healthy, short valid response</td>
+<td>One allowed call</td>
+<td>Email includes labelled note</td>
+</tr>
+<tr>
+<td>Ollama connection refused</td>
+<td>Expected failure → fallback</td>
+<td>Base email; no AI-caused listener retry</td>
+</tr>
+<tr>
+<td>Server accepts request but delays beyond deadline</td>
+<td>Deadline/fallback</td>
+<td>Email continues within budget plus delivery overhead</td>
+</tr>
+<tr>
+<td>Empty/invalid response</td>
+<td>Omit note</td>
+<td>Base email</td>
+</tr>
+<tr>
+<td>Breaker already OPEN</td>
+<td>No raw model call</td>
+<td>Fast base email</td>
+</tr>
+<tr>
+<td>Half-open probe succeeds</td>
+<td>Record recovery</td>
+<td>Notes can resume when state permits</td>
+</tr>
+<tr>
+<td>Half-open probe fails</td>
+<td>Reopen/fallback</td>
+<td>Base email</td>
+</tr>
+<tr>
+<td>CLOSED work order</td>
+<td>Skip according to policy</td>
+<td>Normal closure email</td>
+</tr>
+<tr>
+<td>Duplicate notification key</td>
+<td>Avoid repeat business work</td>
+<td>Existing deduplication semantics preserved</td>
+</tr>
+<tr>
+<td>SMTP failure with healthy or unhealthy AI</td>
+<td>Do not swallow SMTP error</td>
+<td>Existing retry/DLQ behavior remains</td>
+</tr>
+<tr>
+<td>PostgreSQL failure</td>
+<td>Do not report false success</td>
+<td>Existing transaction/error behavior remains</td>
+</tr>
+<tr>
+<td>Model absent at app startup</td>
+<td>Do not force a model download/startup dependency</td>
+<td>Notifier can start and process base notifications</td>
+</tr>
+</tbody>
+</table>
+<h3>Test from small to complete</h3>
+<ol>
+<li>Unit-test eligibility, output checks and base-email formatting with a fake note generator.</li>
+<li>Stub a controlled HTTP endpoint or adapter to return success, error and delay; test real deadline wiring, not just a mocked timeout exception.</li>
+<li>Test breaker state transitions with an explicit small test configuration and deterministic outcomes.</li>
+<li>Verify the model call happens outside an active database transaction and that the delivery phase has its intended transaction.</li>
+<li>Keep integration tests using real PostgreSQL/RabbitMQ for listener retry and deduplication behavior.</li>
+<li>Run the full local stack and verify actual Mailpit emails with AI on and AI off.</li>
+</ol>
+<p>CI should not need a multi-GB model or a powerful GPU for every push. Use deterministic fakes/stubs for normal CI and keep a small manually recorded local model smoke test. Do not assert one exact generated sentence as the only correct model answer.</p>
+<h3>Manual AI-on / AI-off demonstration</h3>
+<ol>
+<li>Confirm the normal stack works before enabling AI.</li>
+<li>Start Ollama and verify the model API with the Stage 1 request.</li>
+<li>Start the integrated notifier with the intended base URL, deadline and feature flag.</li>
+<li>Send a new high-value reading; find the matching new email and inspect the optional note.</li>
+<li>Make the model unavailable without stopping RabbitMQ, PostgreSQL, Mailpit or notifier. For the Windows desktop setup, quit/stop the Ollama server; unloading a model alone is not an outage because a later call can load it again.</li>
+<li>Send a different reading/work-order event. Check that the normal email arrives with no AI note and within the stated time budget plus expected processing overhead.</li>
+<li>Inspect notifier logs, Rabbit queue/DLQ state and the notification record; the AI outage should not be the cause of normal alert loss.</li>
+<li>Restore Ollama. Allow for the breaker's wait/probe rules; demonstrate that note generation recovers.</li>
+</ol>
+<p>If a tray app automatically restarts the server, a controlled unreachable test endpoint or explicit AI-disable flag can give a clearer test. These are separate cases: <strong>disabled by configuration</strong> proves the skip path; <strong>server unavailable</strong> proves error fallback; <strong>slow response</strong> proves the time limit. Do not count one as proof of all three.</p>
+<h3>What to measure</h3>
+<ul>
+<li>Raw model latency, with cold/warm distinction.</li>
+<li>Time spent at the resilient note boundary.</li>
+<li>Total reading-to-email time under the tested conditions.</li>
+<li>AI attempt, success, timeout and fallback counts.</li>
+<li>Circuit-breaker state and rejected-call counts.</li>
+<li>Unexpected notification retries and DLQ growth.</li>
+</ul>
+<p>Use low-cardinality metric labels such as outcome/reason. Do not use every work-order ID or prompt as a metric label. Log enough identifiers to trace a notification, but do not dump secrets or full prompts/answers by default.</p></section><section id="chapter-11" data-title="11 · Stage 5: README, diagram and demo GIF"><h2>11 · Stage 5: README, diagram and demo GIF</h2>
+<p>The roadmap says someone else should be able to run the feature in about ten minutes. Be honest about downloads: a 3.4 GB model on a slow connection can exceed that. State whether the target assumes software/model prerequisites are already installed, and report any observed setup time rather than making an unsupported guarantee.</p>
+<h3>README sections to add when implemented</h3>
+<ol>
+<li><strong>Purpose:</strong> email still works when AI is off.</li>
+<li><strong>Architecture diagram:</strong> event → optional bounded note → base email with optional text.</li>
+<li><strong>Versions:</strong> exact tested Boot, Spring AI, Resilience4j, Ollama and model tag.</li>
+<li><strong>Prerequisites:</strong> Docker/local Java as needed, Ollama, model download size and local endpoint.</li>
+<li><strong>Configuration:</strong> enable flag, model, base URL and chosen deadline; environment placeholders only.</li>
+<li><strong>Run:</strong> explicit laptop/container commands with the correct addresses.</li>
+<li><strong>Demo:</strong> one AI-on case, one unavailable-AI case, and recovery.</li>
+<li><strong>Tests:</strong> automated commands and results; manual model output review evidence.</li>
+<li><strong>Limitations:</strong> generated text can be wrong, external delivery is not exactly-once, and timing depends on hardware.</li>
+<li><strong>Cleanup:</strong> stop local processes when finished; no need to leave EC2 running for this exercise.</li>
+</ol>
+<h3>Suggested short GIF storyboard</h3>
+<table>
+<thead>
+<tr>
+<th>Shot</th>
+<th>Show</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>New reading submitted with a recognizable substation</td>
+<td>Identifiable trigger</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Matching Mailpit email with labelled note</td>
+<td>Healthy AI path</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Ollama unavailable, notifier still running</td>
+<td>Clear failure condition</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Different reading and new email without note</td>
+<td>Core behavior survives AI failure</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Optional recovery evidence</td>
+<td>Notes resume after recovery</td>
+</tr>
+</tbody>
+</table>
+<p>Use test data. Hide passwords, tokens, private keys and unrelated desktop content. A GIF supplements written instructions; it does not replace reproducible commands or test evidence. Record the actual screen after implementation rather than creating a fake success animation.</p>
+<h3>Completion checklist</h3>
+<ul>
+<li>[ ] One local model tested and timed; invented facts assessed.</li>
+<li>[ ] Compatible dependencies resolved and tested.</li>
+<li>[ ] Explicit OPEN/CLOSED eligibility policy.</li>
+<li>[ ] AI call isolated from the database transaction.</li>
+<li>[ ] Original email content retained.</li>
+<li>[ ] A real time limit bounds AI waiting.</li>
+<li>[ ] Breaker observes failures before fallback hides them.</li>
+<li>[ ] AI disabled/unavailable/slow cases all covered.</li>
+<li>[ ] Actual SMTP/database errors still propagate normally.</li>
+<li>[ ] New emails observed with AI on and off.</li>
+<li>[ ] README diagram, commands, limitations and genuine demo GIF.</li>
+<li>[ ] No private configuration committed; no unnecessary cloud machine left running.</li>
+</ul></section><section id="chapter-12" data-title="12 · Common traps and how to diagnose them"><h2>12 · Common traps and how to diagnose them</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely explanation</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model API unreachable</td>
+<td>Ollama server not running or wrong address</td>
+<td>Local process and port 11434</td>
+</tr>
+<tr>
+<td>Works from PowerShell, not notifier container</td>
+<td>Container localhost is a different environment</td>
+<td>Base URL, host binding and Docker host DNS</td>
+</tr>
+<tr>
+<td>First request much slower</td>
+<td>Model loading/cold start</td>
+<td>Cold/warm measurements and keep-alive</td>
+</tr>
+<tr>
+<td>Email takes 30 seconds</td>
+<td>AI call not properly bounded</td>
+<td>HTTP deadline and transaction placement</td>
+</tr>
+<tr>
+<td>Breaker never opens</td>
+<td>Fallback swallowed failures too early; too few eligible calls</td>
+<td>Decorator order, metrics and minimum sample size</td>
+</tr>
+<tr>
+<td>Adding annotation has no effect</td>
+<td>Self-invocation bypassed the Spring proxy</td>
+<td>Cross-bean call and actual proxied entry point</td>
+</tr>
+<tr>
+<td>TimeLimiter does not work on method</td>
+<td>Wrong return type or no actual asynchronous boundary</td>
+<td>Supported types and real timeout test</td>
+</tr>
+<tr>
+<td>Many worker threads stay busy</td>
+<td>Caller stopped waiting but work continued</td>
+<td>Client cancellation, transport timeouts and bounded executor</td>
+</tr>
+<tr>
+<td>Missing model blocks notifier boot</td>
+<td>Automatic pulling or mandatory startup dependency</td>
+<td>Initialization policy, client bean construction and readiness</td>
+</tr>
+<tr>
+<td>AI-off event lands in DLQ</td>
+<td>AI exception escaped into the listener</td>
+<td>Optional boundary and listener retry logs</td>
+</tr>
+<tr>
+<td>SMTP failure disappears</td>
+<td>Catch/fallback wraps too much</td>
+<td>Error handling scope; do not hide delivery failures</td>
+</tr>
+<tr>
+<td>Closure email says repair succeeded</td>
+<td>Prompt invented facts from the original reason</td>
+<td>Explicit CLOSED policy and supplied evidence</td>
+</tr>
+<tr>
+<td>Repeating a test produces no new call</td>
+<td>Deduplication skipped the same notification key</td>
+<td>Use distinct business events for breaker/latency tests</td>
+</tr>
+<tr>
+<td>Local tests pass but exact output assertions fluctuate</td>
+<td>Generation is not deterministic prose</td>
+<td>Assert structure and behavior; review facts separately</td>
+</tr>
+</tbody>
+</table>
+<h3>Small interview explanations</h3>
+<details><summary>Timeout versus circuit breaker?</summary><p>A timeout limits how long one operation waits. A circuit breaker uses recent outcomes to temporarily reject new calls to an unhealthy dependency. The breaker does not itself impose a call deadline.</p></details>
+
+<details><summary>Why is fallback an empty note?</summary><p>The note is optional. The base email already contains the business facts, so skipping generated text keeps the required notification useful without inventing a substitute diagnosis.</p></details>
+
+<details><summary>Why no AI inside the transaction?</summary><p>A slow model can hold an acquired database connection and transaction open while doing no useful database work. Prepare the optional text before a short transactional delivery phase.</p></details>
+
+<details><summary>Why not retry until AI succeeds?</summary><p>That changes an optional enhancement into a dependency of email delivery and can multiply delay across nested retries. Use one bounded attempt and graceful degradation first.</p></details>
+
+<details><summary>Why not publish AI as a public endpoint?</summary><p>The first goal is local integration. Public model access adds authentication, network exposure, load and cost questions that are unnecessary for proving the optional-note behavior.</p></details></section><section id="chapter-13" data-title="13 · Scope, evidence and next week"><h2>13 · Scope, evidence and next week</h2>
+<h3>What was already present when this guide was written</h3>
+<ul>
+<li>Working RabbitMQ → notifier → Mailpit path.</li>
+<li>A notification key based on work-order ID and event type.</li>
+<li>Transactional notification method and database-backed history.</li>
+<li>Three-attempt listener retry, limited backoff and dead-letter routing.</li>
+<li>Separate local and EC2 deployment practice, with the disposable EC2 deleted.</li>
+</ul>
+<h3>What this guide proposes, rather than claims complete</h3>
+<ul>
+<li>Local model experiment and measured output.</li>
+<li>Spring AI integration and optional-note interface.</li>
+<li>Refactored transaction boundary and explicit event eligibility.</li>
+<li>Time limit, breaker/fallback and controlled failure tests.</li>
+<li>Feature-specific README and actual demo recording.</li>
+</ul>
+<p>No model was installed by creating this document. No model latency, generated note or AI-off test result has been fabricated. The code sketches are learning aids, not a compiled implementation.</p>
+<h3>Week 8 is separate</h3>
+<p>Week 8 adds maintenance-document retrieval, embeddings/vector search, citations and a small evaluation set. <strong>RAG</strong> means retrieving relevant source material and giving it to the model as context. Week 7 does not yet have trusted manuals or a retrieval pipeline. Do not claim that a Week 7 note is grounded in maintenance documents or cite a section that was never retrieved.</p>
+<p>For Week 7, a factual short restatement with graceful degradation is enough. Finish the AI-off email proof before adding document search, tools, agents or another cloud provider.</p></section><section id="chapter-14" data-title="14 · Sources and reusable learning order"><h2>14 · Sources and reusable learning order</h2>
+<h3>Repository evidence</h3>
+<p>This guide used the Week 7 section of <code>docs/PLAN.md</code>, the roadmap supplied in chat, and the checked notifier files: <code>NotificationService.java</code>, <code>EmailService.java</code>, <code>WorkOrderListener.java</code>, <code>RabbitConfig.java</code>, <code>application.yml</code> and the notifier POM. Current-code statements are distinguished from proposed design changes. The guide contains no private environment values.</p>
+<h3>Official references</h3>
+<table>
+<thead>
+<tr>
+<th>Learn more about</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows runtime installation</td>
+<td><a href="https://ollama.com/download/windows">Ollama download</a></td>
+</tr>
+<tr>
+<td>Selected model and size</td>
+<td><a href="https://ollama.com/library/gemma3:4b">gemma3:4b listing</a></td>
+</tr>
+<tr>
+<td>Local generation request/response</td>
+<td><a href="https://docs.ollama.com/api/generate">Ollama generate API</a></td>
+</tr>
+<tr>
+<td>Spring AI integration</td>
+<td><a href="https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html">Spring AI Ollama 2.0-line documentation</a></td>
+</tr>
+<tr>
+<td>Version lines and maintenance</td>
+<td><a href="https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now/">Spring AI December maintenance release announcement</a></td>
+</tr>
+<tr>
+<td>Boot 4.2 migration boundary</td>
+<td><a href="https://docs.spring.io/spring-ai/reference/upgrading/spring-ai-2-1.html">Spring AI 2.1 upgrade guide</a></td>
+</tr>
+<tr>
+<td>Circuit-breaker state and windows</td>
+<td><a href="https://resilience4j.readme.io/docs/circuitbreaker">Resilience4j CircuitBreaker</a></td>
+</tr>
+<tr>
+<td>Future-based time limiting</td>
+<td><a href="https://resilience4j.readme.io/docs/timeout">Resilience4j TimeLimiter</a></td>
+</tr>
+<tr>
+<td>Boot 4 starter BOM caveat</td>
+<td><a href="https://github.com/resilience4j/resilience4j/issues/2427">Resilience4j maintainer issue</a></td>
+</tr>
+<tr>
+<td>Transaction/proxy semantics</td>
+<td><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring @Transactional reference</a></td>
+</tr>
+<tr>
+<td>Listener retries and recovery</td>
+<td><a href="https://docs.spring.io/spring-amqp/reference/amqp/resilience-recovering-from-errors-and-broker-failures.html">Spring AMQP resilience</a></td>
+</tr>
+</tbody>
+</table>
+<p>Some versioned documentation URLs can display a prerelease snapshot even when maintenance artifacts exist. Inspect the selected release's dependency metadata/configuration and confirm behavior with tests; do not copy exact property names blindly across release lines.</p>
+<p><strong>The reusable order:</strong> define the core promise → measure a local dependency → isolate its adapter → keep transactions short → bound waiting → add a breaker → define fallback → test the outage → document actual evidence.</p></section><p class="footer">Prepared for Hossein · 28 December 2026<br>Offline tutorial. Proposed implementation is labelled; no model downloads or application changes.</p></main><script>
+const sections=[...document.querySelectorAll('main section')];
+document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();sections.forEach(s=>s.classList.toggle('hidden',!s.textContent.toLowerCase().includes(q)));});
+document.querySelector('#answers').addEventListener('click',()=>{let open=[...document.querySelectorAll('details')].some(d=>!d.open);document.querySelectorAll('details').forEach(d=>d.open=open);});
+document.querySelector('#print').addEventListener('click',()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print();});
+window.addEventListener('scroll',()=>{let n=document.documentElement;document.querySelector('.meter').style.width=((n.clientWidth<720?0:n.clientWidth<1000?220:278)+(n.scrollTop/(n.scrollHeight-n.clientHeight))*(n.clientWidth-(n.clientWidth<720?0:n.clientWidth<1000?220:278)))+'px';});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}}),{rootMargin:'-10% 0px -70% 0px'});sections.forEach(s=>obs.observe(s));
+</script></body></html>

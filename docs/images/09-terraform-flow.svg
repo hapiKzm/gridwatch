@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>Terraform: compare first, change second</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="500" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">Terraform: compare first, change second</text>
+<rect x="40" y="75" width="150" height="75" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="115.0" y="109.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Write .tf</text>
+<text x="115.0" y="128.0" font-size="12.5" fill="#222" text-anchor="middle">what you want</text>
+<circle cx="40" cy="75" r="13" fill="#1f3f66"/>
+<text x="40" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="225" y="75" width="150" height="75" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="300.0" y="109.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">init</text>
+<text x="300.0" y="128.0" font-size="12.5" fill="#222" text-anchor="middle">download AWS plugin</text>
+<circle cx="225" cy="75" r="13" fill="#1f3f66"/>
+<text x="225" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<path d="M190 112 L223 112" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="410" y="75" width="150" height="75" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="485.0" y="109.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">fmt + validate</text>
+<text x="485.0" y="128.0" font-size="12.5" fill="#222" text-anchor="middle">format, find mistakes</text>
+<circle cx="410" cy="75" r="13" fill="#1f3f66"/>
+<text x="410" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<path d="M375 112 L408 112" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="595" y="75" width="150" height="75" rx="9" fill="#e6d7f0" stroke="#8e7cc3" stroke-width="1.5"/>
+<text x="670.0" y="109.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">plan</text>
+<text x="670.0" y="128.0" font-size="12.5" fill="#222" text-anchor="middle">show the difference</text>
+<circle cx="595" cy="75" r="13" fill="#1f3f66"/>
+<text x="595" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<path d="M560 112 L593 112" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="780" y="75" width="150" height="75" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="855.0" y="109.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">apply</text>
+<text x="855.0" y="128.0" font-size="12.5" fill="#222" text-anchor="middle">make it real</text>
+<circle cx="780" cy="75" r="13" fill="#1f3f66"/>
+<text x="780" y="80" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<path d="M745 112 L778 112" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="40" y="200" width="890" height="175" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="56" y="224" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">What plan compares</text>
+<rect x="70" y="245" width="220" height="95" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="180.0" y="289.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">1. Your .tf files</text>
+<text x="180.0" y="308.0" font-size="12.5" fill="#222" text-anchor="middle">what you want</text>
+<rect x="375" y="245" width="220" height="95" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="485.0" y="280.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">2. terraform.tfstate</text>
+<text x="485.0" y="299.5" font-size="12.5" fill="#222" text-anchor="middle">what Terraform remembers</text>
+<text x="485.0" y="316.5" font-size="12.5" fill="#222" text-anchor="middle">(git-ignored, has secrets)</text>
+<rect x="680" y="245" width="220" height="95" rx="9" fill="#d9ead3" stroke="#6aa84f" stroke-width="1.5"/>
+<text x="790.0" y="289.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">3. Real AWS</text>
+<text x="790.0" y="308.0" font-size="12.5" fill="#222" text-anchor="middle">what exists now</text>
+<path d="M290 292 L373 292" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M595 292 L678 292" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="50" y="420" font-size="20" font-weight="bold" fill="#38761d" text-anchor="start">+</text>
+<text x="74" y="419" font-size="14" fill="#222" text-anchor="start">create</text>
+<text x="200" y="420" font-size="20" font-weight="bold" fill="#38761d" text-anchor="start">~</text>
+<text x="224" y="419" font-size="14" fill="#222" text-anchor="start">change in place</text>
+<text x="405" y="420" font-size="20" font-weight="bold" fill="#cc0000" text-anchor="start">-</text>
+<text x="429" y="419" font-size="14" fill="#222" text-anchor="start">delete</text>
+<text x="545" y="420" font-size="20" font-weight="bold" fill="#cc0000" text-anchor="start">-/+</text>
+<text x="593" y="419" font-size="14" fill="#222" text-anchor="start">delete, then create again</text>
+<text x="50" y="458" font-size="14" fill="#222" text-anchor="start">Read the plan before you type yes. Look for - and -/+ : they remove something that exists.</text>
+<text x="50" y="482" font-size="14" fill="#222" text-anchor="start">Finished for the day? Remove only the machine, and check that the plan says 1 to destroy.</text>
+</svg>

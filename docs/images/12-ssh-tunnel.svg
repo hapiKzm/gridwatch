@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Segoe UI, Arial, sans-serif" font-size="14"><title>SSH tunnel: reach a private service through port 22</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker></defs><rect width="960" height="330" fill="#ffffff"/>
+<text x="24" y="34" font-size="20" font-weight="bold" fill="#1f3f66" text-anchor="start">SSH tunnel: reach a private service through port 22</text>
+<rect x="30" y="65" width="300" height="200" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="46" y="89" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">Your laptop</text>
+<rect x="610" y="65" width="320" height="200" rx="12" fill="#eef4fb" stroke="#3a6ea5" stroke-width="1.5"/>
+<text x="626" y="89" font-size="14" font-weight="bold" fill="#1f3f66" text-anchor="start">EC2 machine</text>
+<rect x="55" y="110" width="115" height="65" rx="9" fill="#ffffff" stroke="#888888" stroke-width="1.5"/>
+<text x="112.5" y="139.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Browser</text>
+<text x="112.5" y="158.0" font-size="12.5" fill="#222" text-anchor="middle">localhost:8025</text>
+<circle cx="55" cy="110" r="13" fill="#1f3f66"/>
+<text x="55" y="115" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<rect x="200" y="110" width="110" height="65" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="255.0" y="139.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">SSH client</text>
+<text x="255.0" y="158.0" font-size="12.5" fill="#222" text-anchor="middle">listens on 8025</text>
+<circle cx="200" cy="110" r="13" fill="#1f3f66"/>
+<text x="200" y="115" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<rect x="635" y="110" width="110" height="65" rx="9" fill="#d0e0f0" stroke="#3d85c6" stroke-width="1.5"/>
+<text x="690.0" y="139.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">SSH server</text>
+<text x="690.0" y="158.0" font-size="12.5" fill="#222" text-anchor="middle">port 22</text>
+<circle cx="635" cy="110" r="13" fill="#1f3f66"/>
+<text x="635" y="115" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<rect x="790" y="110" width="120" height="65" rx="9" fill="#fde9c9" stroke="#e69138" stroke-width="1.5"/>
+<text x="850.0" y="139.0" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Mailpit</text>
+<text x="850.0" y="158.0" font-size="12.5" fill="#222" text-anchor="middle">127.0.0.1:8025</text>
+<circle cx="790" cy="110" r="13" fill="#1f3f66"/>
+<text x="790" y="115" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<path d="M170 142 L198 142" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M310 142 L633 142" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="470" y="130" font-size="12.5" fill="#333" text-anchor="middle">encrypted, only port 22 is used</text>
+<path d="M745 142 L788 142" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="395" y="205" width="150" height="50" rx="9" fill="#f4cccc" stroke="#cc0000" stroke-width="1.5"/>
+<text x="470.0" y="226.5" font-size="14" font-weight="bold" fill="#222" text-anchor="middle">Security group</text>
+<text x="470.0" y="245.5" font-size="12.5" fill="#222" text-anchor="middle">blocks port 8025</text>
+<path d="M330 230 L393 230" fill="none" stroke="#333" stroke-width="1.8" marker-end="url(#a)" stroke-dasharray="6 5"/>
+<text x="340" y="222" font-size="12" fill="#222" text-anchor="start">direct</text>
+<text x="30" y="300" font-size="14" fill="#222" text-anchor="start">ssh -L 8025:localhost:8025 ...   means: laptop port 8025 goes to localhost:8025 as seen from the server.</text>
+</svg>
